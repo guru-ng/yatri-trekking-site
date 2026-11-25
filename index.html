@@ -13,22 +13,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:#F6F2EA;color:#13202A;font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#F6F2EA;color:#13202A;font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 *{box-sizing:border-box}
 img{display:block;max-width:100%}
 a{color:#B4441A}
 a:hover{color:#973713}
-:focus-visible{outline:3px solid #E9B44C;outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid #13202A;outline-offset:3px;border-radius:4px}
+.on-dark :focus-visible{outline-color:#E9B44C}
+.on-accent :focus-visible{outline-color:#fff}
 select,input,button,textarea{font:inherit}
 :root{--ridge:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20800%20400%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cpath%20fill%3D%27%23C9D3D9%27%20fill-opacity%3D%27.55%27%20d%3D%27M0%20230%20L90%20170%20L140%20195%20L230%2095%20L270%20130%20L300%20110%20L360%20160%20L420%20120%20L470%20150%20L540%2060%20L590%20115%20L640%20100%20L720%20165%20L800%20140%20V400%20H0Z%27%2F%3E%3Cpath%20fill%3D%27%23F6F2EA%27%20fill-opacity%3D%27.85%27%20d%3D%27M230%2095%20L242%20106%20L236%20109%20L230%20105%20L223%20111%20L216%20111%20Z%20M540%2060%20L556%2078%20L549%2081%20L542%2076%20L535%2083%20L526%2078%20Z%27%2F%3E%3Cpath%20fill%3D%27%234E6677%27%20d%3D%27M0%20280%20L70%20235%20L150%20270%20L240%20205%20L320%20255%20L410%20215%20L500%20260%20L600%20200%20L690%20250%20L800%20225%20V400%20H0Z%27%2F%3E%3Cpath%20fill%3D%27%232B4252%27%20d%3D%27M0%20320%20L110%20285%20L210%20315%20L330%20275%20L450%20310%20L560%20280%20L680%20312%20L800%20290%20V400%20H0Z%27%2F%3E%3Cpath%20fill%3D%27%2316242F%27%20d%3D%27M0%20360%20L140%20338%20L280%20356%20L420%20334%20L560%20352%20L700%20336%20L800%20348%20V400%20H0Z%27%2F%3E%3C%2Fsvg%3E");--mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2052%2052%27%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2726%27%20r%3D%2725%27%20fill%3D%27%2313202A%27%2F%3E%3Cpath%20d%3D%27M8%2036%20L20%2021%20L26%2028%20L32%2016%20L44%2036%20Z%27%20fill%3D%27%23E9B44C%27%2F%3E%3Cpath%20d%3D%27M32%2016%20L36.5%2023.5%20L33.5%2022.6%20L31%2025%20L28.9%2021.7%20Z%27%20fill%3D%27%23F6F2EA%27%2F%3E%3Cpath%20d%3D%27M8%2036%20H44%27%20stroke%3D%27%23B4441A%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E")}
 .ph{background-color:#2A4050;background-image:var(--ridge),var(--sky,linear-gradient(180deg,#E7B868 0%,#D08A5C 34%,#7E8C99 70%,#4E6677 100%));background-repeat:no-repeat;background-size:100% auto,cover;background-position:center bottom,center}
 .ph.cool{--sky:linear-gradient(180deg,#C3D3DC 0%,#86A3B4 46%,#4E6677 100%)}
 .ph.dusk{--sky:linear-gradient(180deg,#6F6286 0%,#C48676 48%,#4E6677 100%)}
-.ph-logo{background:var(--mark) center/contain no-repeat}
+.ph-logo{background:var(--mark) left center/contain no-repeat}
+.logo-img{display:block;width:178px;height:53px}
+@media (max-width:640px){.logo-img{width:125px;height:37px}}
+.tm-sheet{width:min(760px,100%);height:min(860px,100%);background:#fff;color:#13202A;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.65);animation:sheetIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(24px)}}
+@media (max-width:640px){.tm-overlay{padding:0!important}.tm-sheet{width:100%;height:100%;border-radius:0}}
 .rv [data-reveal]{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv [data-reveal="up"]{transform:translateY(32px)}
-.rv [data-reveal="left"]{transform:translateX(-40px)}
-.rv [data-reveal="right"]{transform:translateX(40px)}
+.rv [data-reveal="up"]{transform:translateX(-40px)}
+.rv [data-reveal="up"]{transform:translateX(40px)}
 .rv [data-reveal="scale"]{transform:scale(.94)}
 .rv [data-reveal].in{opacity:1;transform:none}
 .rv [data-reveal-delay="1"]{transition-delay:.08s}
@@ -58,7 +65,7 @@ input[type=checkbox]{accent-color:#B4441A;width:20px;height:20px;margin:0;flex:n
 <a href="#main" style="position:absolute;left:-9999px;top:8px;z-index:100;background:#13202A;color:#fff;padding:12px 18px;border-radius:6px;font-weight:600;text-decoration:none" style-focus="left:16px">Skip to main content</a>
 <div aria-hidden="true" ref="{{ progressRef }}" style="position:fixed;top:0;left:0;right:0;height:3px;background:#B4441A;transform-origin:0 50%;transform:scaleX(0);z-index:80"></div>
 
-<div style="background:#13202A;color:#E7ECEF;font-size:14px">
+<div class="on-dark" style="background:#13202A;color:#E7ECEF;font-size:14px">
   <div style="max-width:1280px;margin:0 auto;padding:9px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px">
     <p style="margin:0">A prosperous and inspiring 2026 from all of us. <a href="https://en.yatritrekking.com/blog/a-prosperous-and-inspiring-year-2026" style="color:#E9B44C;font-weight:600">Read our message</a></p>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px">
@@ -74,9 +81,8 @@ input[type=checkbox]{accent-color:#B4441A;width:20px;height:20px;margin:0;flex:n
 
 <header ref="{{ headerRef }}" onMouseLeave="{{ closeMenu }}" style="position:sticky;top:0;z-index:60;background:rgba(246,242,234,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:box-shadow .3s">
   <div style="max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px">
-    <a href="#top" onClick="{{ closeAll }}" aria-label="Yatri Trekking, home" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#13202A;flex:none">
-      <span class="ph-logo" style="position:relative;display:block;width:52px;height:52px;flex:none"><img data-logo="" src="images/brand/logo.svg" alt="" style="width:52px;height:52px;object-fit:contain"></img></span>
-      <span style="display:flex;flex-direction:column;line-height:1.1"><span style="font-family:'Instrument Serif',serif;font-size:24px">Yatri Trekking</span><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#4F5B64">Spirit of the Himalaya</span></span>
+    <a href="#top" onClick="{{ closeAll }}" aria-label="Yatri Trekking, home" style="display:flex;align-items:center;text-decoration:none;color:#13202A;flex:none">
+      <span class="ph-logo logo-img" style="position:relative;flex:none"><img data-logo="" src="images/brand/logo.svg" alt="" class="logo-img"></img></span>
     </a>
     <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
       <nav aria-label="Main" style="flex:1;display:flex;justify-content:center">
@@ -119,7 +125,7 @@ input[type=checkbox]{accent-color:#B4441A;width:20px;height:20px;margin:0;flex:n
         </div>
         <a href="{{ mega.href }}" onClick="{{ closeMenu }}" class="ph cool" style="position:relative;display:block;border-radius:10px;overflow:hidden;min-height:240px;color:#fff;text-decoration:none">
           <img src="{{ mega.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></img>
-          <span style="position:absolute;left:0;right:0;bottom:0;padding:20px;background:linear-gradient(transparent,rgba(13,22,29,.9))">
+          <span style="position:absolute;left:0;right:0;bottom:0;padding:60px 20px 20px;background:linear-gradient(180deg,rgba(13,22,29,0) 0%,rgba(13,22,29,.86) 48%,rgba(13,22,29,.92) 100%)">
             <span style="display:block;font-family:'Instrument Serif',serif;font-size:30px;line-height:1.1">{{ mega.featureTitle }}</span>
             <span style="display:block;font-size:14px;margin-top:4px">{{ mega.featureSub }} →</span>
           </span>
@@ -167,7 +173,7 @@ input[type=checkbox]{accent-color:#B4441A;width:20px;height:20px;margin:0;flex:n
     <div style="position:absolute;inset:0;overflow:hidden"><div class="hero-zoom" style="position:absolute;inset:0">
       <img ref="{{ heroImgRef }}" src="images/hero/everest-ama-dablam.webp" alt="Ama Dablam and Everest at sunrise, Khumbu valley" style="position:absolute;inset:-6% 0 0 0;width:100%;height:112%;object-fit:cover;transform:scale(1.08);will-change:transform"></img>
     </div></div>
-    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,.3) 0%,rgba(13,22,29,.12) 32%,rgba(13,22,29,.86) 100%)"></div>
+    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,.66) 0%,rgba(13,22,29,.77) 28%,rgba(13,22,29,.9) 100%)"></div>
     <div style="position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;padding:140px 24px 56px">
       <p data-reveal="up" style="margin:0 0 16px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F3D28C">Local agency in Kathmandu · since 1998</p>
       <h1 id="hero-title" data-reveal="up" data-reveal-delay="1" style="margin:0;max-width:15ch;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,7vw,96px);line-height:.98;letter-spacing:-.01em;text-wrap:balance">Walk the wonders of the <em>Himalaya</em> at a fair price</h1>
@@ -229,16 +235,16 @@ input[type=checkbox]{accent-color:#B4441A;width:20px;height:20px;margin:0;flex:n
       <p data-reveal="up" data-reveal-delay="1" style="margin:0;max-width:40ch;color:#4F5B64">More than 80 itineraries, from gentle valley walks to technical high-altitude treks.</p>
     </div>
     <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
-      <li data-reveal="up" data-reveal-delay="0"><a href="https://en.yatritrekking.com/nepal" class="ph" style="position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/destinations/nepal.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.06)"></img><span style="position:absolute;left:0;right:0;bottom:0;padding:24px 20px 20px;background:linear-gradient(transparent,rgba(13,22,29,.88));display:flex;justify-content:space-between;align-items:flex-end"><span><span style="display:block;font-family:'Instrument Serif',serif;font-size:36px;line-height:1">Nepal</span><span style="font-size:15px">59+ itineraries</span></span><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#fff;color:#13202A;display:grid;place-items:center">→</span></span></a></li>
-      <li data-reveal="up" data-reveal-delay="1"><a href="https://en.yatritrekking.com/bhutan" class="ph cool" style="position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/destinations/bhutan.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.06)"></img><span style="position:absolute;left:0;right:0;bottom:0;padding:24px 20px 20px;background:linear-gradient(transparent,rgba(13,22,29,.88));display:flex;justify-content:space-between;align-items:flex-end"><span><span style="display:block;font-family:'Instrument Serif',serif;font-size:36px;line-height:1">Bhutan</span><span style="font-size:15px">16+ itineraries</span></span><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#fff;color:#13202A;display:grid;place-items:center">→</span></span></a></li>
-      <li data-reveal="up" data-reveal-delay="2"><a href="https://en.yatritrekking.com/tibet" class="ph dusk" style="position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/destinations/tibet.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.06)"></img><span style="position:absolute;left:0;right:0;bottom:0;padding:24px 20px 20px;background:linear-gradient(transparent,rgba(13,22,29,.88));display:flex;justify-content:space-between;align-items:flex-end"><span><span style="display:block;font-family:'Instrument Serif',serif;font-size:36px;line-height:1">Tibet</span><span style="font-size:15px">Lhasa, Kailash &amp; Guge</span></span><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#fff;color:#13202A;display:grid;place-items:center">→</span></span></a></li>
-      <li data-reveal="up" data-reveal-delay="3"><a href="https://en.yatritrekking.com/india-ladakh" class="ph" style="position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/destinations/india-ladakh.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.06)"></img><span style="position:absolute;left:0;right:0;bottom:0;padding:24px 20px 20px;background:linear-gradient(transparent,rgba(13,22,29,.88));display:flex;justify-content:space-between;align-items:flex-end"><span><span style="display:block;font-family:'Instrument Serif',serif;font-size:36px;line-height:1">India &amp; Ladakh</span><span style="font-size:15px">Delhi and the high Himalaya</span></span><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#fff;color:#13202A;display:grid;place-items:center">→</span></span></a></li>
+      <li data-reveal="up" data-reveal-delay="0"><a href="https://en.yatritrekking.com/nepal" class="ph" style="position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/destinations/nepal.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.06)"></img><span style="position:absolute;left:0;right:0;bottom:0;padding:64px 20px 20px;background:linear-gradient(180deg,rgba(13,22,29,0) 0%,rgba(13,22,29,.84) 52%,rgba(13,22,29,.92) 100%);display:flex;justify-content:space-between;align-items:flex-end"><span><span style="display:block;font-family:'Instrument Serif',serif;font-size:36px;line-height:1">Nepal</span><span style="font-size:15px">59+ itineraries</span></span><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#fff;color:#13202A;display:grid;place-items:center">→</span></span></a></li>
+      <li data-reveal="up" data-reveal-delay="1"><a href="https://en.yatritrekking.com/bhutan" class="ph cool" style="position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/destinations/bhutan.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.06)"></img><span style="position:absolute;left:0;right:0;bottom:0;padding:64px 20px 20px;background:linear-gradient(180deg,rgba(13,22,29,0) 0%,rgba(13,22,29,.84) 52%,rgba(13,22,29,.92) 100%);display:flex;justify-content:space-between;align-items:flex-end"><span><span style="display:block;font-family:'Instrument Serif',serif;font-size:36px;line-height:1">Bhutan</span><span style="font-size:15px">16+ itineraries</span></span><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#fff;color:#13202A;display:grid;place-items:center">→</span></span></a></li>
+      <li data-reveal="up" data-reveal-delay="2"><a href="https://en.yatritrekking.com/tibet" class="ph dusk" style="position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/destinations/tibet.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.06)"></img><span style="position:absolute;left:0;right:0;bottom:0;padding:64px 20px 20px;background:linear-gradient(180deg,rgba(13,22,29,0) 0%,rgba(13,22,29,.84) 52%,rgba(13,22,29,.92) 100%);display:flex;justify-content:space-between;align-items:flex-end"><span><span style="display:block;font-family:'Instrument Serif',serif;font-size:36px;line-height:1">Tibet</span><span style="font-size:15px">Lhasa, Kailash &amp; Guge</span></span><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#fff;color:#13202A;display:grid;place-items:center">→</span></span></a></li>
+      <li data-reveal="up" data-reveal-delay="3"><a href="https://en.yatritrekking.com/india-ladakh" class="ph" style="position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/destinations/india-ladakh.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.06)"></img><span style="position:absolute;left:0;right:0;bottom:0;padding:64px 20px 20px;background:linear-gradient(180deg,rgba(13,22,29,0) 0%,rgba(13,22,29,.84) 52%,rgba(13,22,29,.92) 100%);display:flex;justify-content:space-between;align-items:flex-end"><span><span style="display:block;font-family:'Instrument Serif',serif;font-size:36px;line-height:1">India &amp; Ladakh</span><span style="font-size:15px">Delhi and the high Himalaya</span></span><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#fff;color:#13202A;display:grid;place-items:center">→</span></span></a></li>
     </ul>
   </section>
 
   <section id="agency" aria-labelledby="agency-title" style="background:#fff">
     <div style="max-width:1280px;margin:0 auto;padding:96px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:start">
-      <div data-reveal="left">
+      <div data-reveal="up">
         <p style="margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B4441A">Why Yatri Trekking</p>
         <h2 id="agency-title" style="margin:0 0 24px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,4.5vw,60px);line-height:1.02;text-wrap:balance">Your Himalayan adventure, in safe hands</h2>
         <p style="margin:0 0 28px;color:#3E4952;max-width:56ch;text-wrap:pretty">Yatri Trekking is a legally registered agency in Kathmandu, so you plan and pay directly, with no intermediary in between. Every itinerary is adapted to you, from family walks to technical high-altitude treks.</p>
@@ -258,7 +264,7 @@ input[type=checkbox]{accent-color:#B4441A;width:20px;height:20px;margin:0;flex:n
     </div>
   </section>
 
-  <section id="treks" aria-labelledby="treks-title" style="background:#13202A;color:#fff;overflow:hidden">
+  <section id="treks" class="on-dark" aria-labelledby="treks-title" style="background:#13202A;color:#fff;overflow:hidden">
     <div style="max-width:1280px;margin:0 auto;padding:96px 24px 88px">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px">
         <div data-reveal="up">
@@ -298,11 +304,11 @@ input[type=checkbox]{accent-color:#B4441A;width:20px;height:20px;margin:0;flex:n
       <p data-reveal="up" data-reveal-delay="1" style="margin:0;max-width:44ch;color:#4F5B64">Peak climbing and full expeditions, private tours and honeymoons, all organized by the same Kathmandu team.</p>
     </div>
     <ul class="bento" style="margin:0;padding:0;list-style:none">
-      <li class="big"><a data-reveal="scale" href="https://en.yatritrekking.com/6000-meters-peak-climbing" class="ph" style="position:relative;display:block;height:100%;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/styles/peak-climbing-6000m.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.04)"></img><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,0) 40%,rgba(13,22,29,.88))"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:28px"><span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#13202A;background:#E9B44C;padding:4px 10px;border-radius:999px">12+ trips</span><span style="display:block;margin-top:12px;font-family:'Instrument Serif',serif;font-size:clamp(34px,3.6vw,48px);line-height:1">6,000 m peak climbing</span><span style="display:block;margin-top:8px;max-width:40ch;font-size:16px;color:#EEF2F4">Trekking peaks for a first Himalayan summit, with the acclimatization built in.</span></span></a></li>
-      <li><a data-reveal="up" data-reveal-delay="1" href="https://en.yatritrekking.com/7000-meters-mountain-climbing" class="ph cool" style="position:relative;display:block;height:100%;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/styles/expedition-7000m.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></img><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,0) 30%,rgba(13,22,29,.86))"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:20px"><span style="display:block;font-size:14px;color:#F3D28C;font-weight:600">1+ trip</span><span style="display:block;font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">7,000 m expeditions</span></span></a></li>
-      <li><a data-reveal="up" data-reveal-delay="2" href="https://en.yatritrekking.com/8000-meters-mountain-climbing" class="ph dusk" style="position:relative;display:block;height:100%;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/styles/expedition-8000m.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></img><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,0) 30%,rgba(13,22,29,.86))"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:20px"><span style="display:block;font-size:14px;color:#F3D28C;font-weight:600">4+ trips</span><span style="display:block;font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">8,000 m expeditions</span></span></a></li>
-      <li><a data-reveal="up" data-reveal-delay="1" href="https://en.yatritrekking.com/private-tours-in-nepal" class="ph" style="position:relative;display:block;height:100%;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/styles/private-tours.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></img><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,0) 30%,rgba(13,22,29,.86))"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:20px"><span style="display:block;font-size:14px;color:#F3D28C;font-weight:600">3+ trips</span><span style="display:block;font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">Private tours in Nepal</span></span></a></li>
-      <li><a data-reveal="up" data-reveal-delay="2" href="https://en.yatritrekking.com/honeymoon-trip-in-the-himalaya" class="ph dusk" style="position:relative;display:block;height:100%;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/styles/honeymoon.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></img><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,0) 30%,rgba(13,22,29,.86))"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:20px"><span style="display:block;font-size:14px;color:#F3D28C;font-weight:600">Private trips for two</span><span style="display:block;font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">Honeymoon in the Himalaya</span></span></a></li>
+      <li class="big"><a data-reveal="scale" href="https://en.yatritrekking.com/6000-meters-peak-climbing" class="ph" style="position:relative;display:block;height:100%;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/styles/peak-climbing-6000m.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.04)"></img><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,.1) 20%,rgba(13,22,29,.9) 68%)"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:28px"><span style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#13202A;background:#E9B44C;padding:4px 10px;border-radius:999px">12+ trips</span><span style="display:block;margin-top:12px;font-family:'Instrument Serif',serif;font-size:clamp(34px,3.6vw,48px);line-height:1">6,000 m peak climbing</span><span style="display:block;margin-top:8px;max-width:40ch;font-size:16px;color:#EEF2F4">Trekking peaks for a first Himalayan summit, with the acclimatization built in.</span></span></a></li>
+      <li><a data-reveal="up" data-reveal-delay="1" href="https://en.yatritrekking.com/7000-meters-mountain-climbing" class="ph cool" style="position:relative;display:block;height:100%;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/styles/expedition-7000m.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></img><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,.1) 20%,rgba(13,22,29,.9) 72%)"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:20px"><span style="display:block;font-size:14px;color:#F3D28C;font-weight:600">1+ trip</span><span style="display:block;font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">7,000 m expeditions</span></span></a></li>
+      <li><a data-reveal="up" data-reveal-delay="2" href="https://en.yatritrekking.com/8000-meters-mountain-climbing" class="ph dusk" style="position:relative;display:block;height:100%;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/styles/expedition-8000m.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></img><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,.1) 20%,rgba(13,22,29,.9) 72%)"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:20px"><span style="display:block;font-size:14px;color:#F3D28C;font-weight:600">4+ trips</span><span style="display:block;font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">8,000 m expeditions</span></span></a></li>
+      <li><a data-reveal="up" data-reveal-delay="1" href="https://en.yatritrekking.com/private-tours-in-nepal" class="ph" style="position:relative;display:block;height:100%;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/styles/private-tours.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></img><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,.1) 20%,rgba(13,22,29,.9) 72%)"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:20px"><span style="display:block;font-size:14px;color:#F3D28C;font-weight:600">3+ trips</span><span style="display:block;font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">Private tours in Nepal</span></span></a></li>
+      <li><a data-reveal="up" data-reveal-delay="2" href="https://en.yatritrekking.com/honeymoon-trip-in-the-himalaya" class="ph dusk" style="position:relative;display:block;height:100%;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none"><img src="images/styles/honeymoon.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></img><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,29,.1) 20%,rgba(13,22,29,.9) 72%)"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:20px"><span style="display:block;font-size:14px;color:#F3D28C;font-weight:600">Private trips for two</span><span style="display:block;font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">Honeymoon in the Himalaya</span></span></a></li>
     </ul>
   </section>
 
@@ -351,127 +357,22 @@ input[type=checkbox]{accent-color:#B4441A;width:20px;height:20px;margin:0;flex:n
   </section>
 
   <section id="tailor-made" aria-labelledby="tm-title" style="background:#EFE7D8">
-    <div style="max-width:1280px;margin:0 auto;padding:104px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px 64px;align-items:start">
-      <div data-reveal="left" style="position:sticky;top:120px">
-        <p style="margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B4441A">Tailor-made travel</p>
+    <div style="max-width:1280px;margin:0 auto;padding:88px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 64px;align-items:center">
+      <div>
+        <p style="margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A33D16">Tailor-made travel</p>
         <h2 id="tm-title" style="margin:0 0 20px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,4.5vw,60px);line-height:1.02;text-wrap:balance">Build your own trip. We price it by hand.</h2>
-        <p style="margin:0 0 28px;color:#3E4952;max-width:50ch;text-wrap:pretty">Choose a region, your season and how you like to travel. Our Kathmandu office turns it into a day-by-day itinerary and sends you a personal quote. No automatic prices and no hidden margins.</p>
-        <ol style="margin:0 0 28px;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px">
-          <li style="display:flex;gap:14px;align-items:flex-start"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#13202A;color:#fff;display:grid;place-items:center;font-weight:700">1</span><span><strong>Sketch your trip here.</strong> <span style="color:#4F5B64">Region, season, pace, add-ons.</span></span></li>
-          <li style="display:flex;gap:14px;align-items:flex-start"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#13202A;color:#fff;display:grid;place-items:center;font-weight:700">2</span><span><strong>Get your itinerary and quote.</strong> <span style="color:#4F5B64">Prepared by our team in Kathmandu.</span></span></li>
-          <li style="display:flex;gap:14px;align-items:flex-start"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#13202A;color:#fff;display:grid;place-items:center;font-weight:700">3</span><span><strong>Fine-tune it together.</strong> <span style="color:#4F5B64">By email or WhatsApp, until it's right.</span></span></li>
-        </ol>
-        <p style="margin:0;font-size:15px;color:#3E4952">Prefer to talk? <a href="https://wa.me/9779851087925" style="font-weight:600">WhatsApp +977 985 108 7925</a></p>
+        <p style="margin:0 0 32px;color:#3E4952;max-width:50ch;text-wrap:pretty">Pick a region, your season and your pace in four quick steps. Our Kathmandu office turns it into a day-by-day itinerary with a personal quote. No automatic prices and no hidden margins.</p>
+        <button type="button" onClick="{{ openBuilder }}" style="display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 30px;border:0;border-radius:10px;background:#B4441A;color:#fff;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 18px 40px -20px rgba(180,68,26,.9)" style-hover="background:#973713">Let's build<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
       </div>
-
-      <div data-reveal="right" style="background:#fff;border-radius:16px;box-shadow:0 30px 70px -40px rgba(19,32,42,.45)">
-        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
-          <div style="padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:28px">
-            <fieldset style="margin:0;padding:0;border:0;min-width:0">
-              <legend style="padding:0;margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B4441A">1 · Where to?</legend>
-              <label style="display:flex;flex-direction:column;gap:6px;font-weight:600">Region or trek
-                <select value="{{ trip }}" onChange="{{ setTrip }}" style="min-height:52px;padding:0 14px;border:1.5px solid #B9C0C5;border-radius:8px;background:#fff;color:#13202A;font-size:17px;font-weight:500">
-                  <option value="everest">Everest &amp; Khumbu</option><option value="annapurna">Annapurna Circuit</option><option value="manaslu">Manaslu Circuit</option><option value="mustang">Upper Mustang</option><option value="langtang">Langtang &amp; Gosainkunda</option><option value="kanchenjunga">Kanchenjunga base camps</option><option value="bhutan">Bhutan: Druk Path &amp; culture</option><option value="tibet">Tibet: Kailash kora</option><option value="open">Not sure yet, suggest a route</option>
-                </select>
-              </label>
-              <sc-if value="{{ hasDeparture }}">
-                <p style="margin:12px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:8px;background:#13202A;color:#fff;font-size:15px"><span>Departure: {{ departure }}</span><button type="button" onClick="{{ clearDeparture }}" aria-label="Remove the fixed departure" style="border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;min-width:32px;min-height:32px">✕</button></p>
-              </sc-if>
-              <div style="margin-top:16px;background:#F6F2EA;border-radius:12px;padding:18px 20px">
-                <p style="margin:0 0 12px;display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4F5B64"><span>Suggested outline</span><span style="color:#13202A">{{ suggestedText }}</span></p>
-                <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
-                  <sc-for list="{{ outline }}" as="o" hint-placeholder-count="5">
-                    <li style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.4"><span style="font-weight:700;color:{{ o.color }}">{{ o.range }}</span><span>{{ o.text }}</span></li>
-                  </sc-for>
-                </ol>
-              </div>
-            </fieldset>
-
-            <fieldset style="margin:0;padding:0;border:0;min-width:0">
-              <legend style="padding:0;margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B4441A">2 · When and who</legend>
-              <div style="display:flex;flex-wrap:wrap;gap:16px">
-                <label style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-weight:600">Season
-                  <select value="{{ when }}" onChange="{{ setWhen }}" style="min-height:52px;padding:0 14px;border:1.5px solid #B9C0C5;border-radius:8px;background:#fff;color:#13202A;font-size:17px;font-weight:500">
-                    <option value="spring">Spring (March to May)</option><option value="monsoon">Monsoon (June to August)</option><option value="autumn">Autumn (September to November)</option><option value="winter">Winter (December to February)</option><option value="flex">I'm flexible</option>
-                  </select>
-                </label>
-                <div role="group" aria-labelledby="trav-label" style="flex:0 1 auto;display:flex;flex-direction:column;gap:6px">
-                  <span id="trav-label" style="font-weight:600">Travelers</span>
-                  <span style="display:flex;align-items:center;border:1.5px solid #B9C0C5;border-radius:8px;min-height:52px">
-                    <button type="button" onClick="{{ decT }}" aria-label="Fewer travelers" style="width:52px;height:50px;border:0;background:transparent;font-size:22px;color:#13202A;cursor:pointer">−</button>
-                    <output aria-live="polite" style="min-width:40px;text-align:center;font-size:18px;font-weight:700">{{ travelers }}</output>
-                    <button type="button" onClick="{{ incT }}" aria-label="More travelers" style="width:52px;height:50px;border:0;background:transparent;font-size:22px;color:#13202A;cursor:pointer">+</button>
-                  </span>
-                </div>
-              </div>
-              <div style="margin-top:18px">
-                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label for="tm-days" style="font-weight:600">Days you have</label><output for="tm-days" style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1">{{ daysText }}</output></div>
-                <input id="tm-days" type="range" min="5" max="35" step="1" value="{{ days }}" onChange="{{ setDays }}" aria-valuetext="{{ daysText }}" style="width:100%;margin:10px 0 0">
-              </div>
-              <p role="status" style="margin:14px 0 0;padding:12px 14px;border-radius:8px;font-size:15px;font-weight:600;background:{{ fitBg }};color:{{ fitFg }}">{{ fitMsg }}</p>
-            </fieldset>
-
-            <fieldset style="margin:0;padding:0;border:0;min-width:0">
-              <legend style="padding:0;margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B4441A">3 · Your style</legend>
-              <p id="pace-label" style="margin:0 0 8px;font-weight:600">Pace</p>
-              <div role="group" aria-labelledby="pace-label" style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ paces }}" as="p" hint-placeholder-count="3">
-                  <button type="button" aria-pressed="{{ p.pressed }}" onClick="{{ p.pick }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};font-weight:600;font-size:15px;cursor:pointer">{{ p.label }}</button>
-                </sc-for>
-              </div>
-              <p id="comfort-label" style="margin:18px 0 8px;font-weight:600">Where you sleep on the trail</p>
-              <div role="group" aria-labelledby="comfort-label" style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ comforts }}" as="c" hint-placeholder-count="3">
-                  <button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:600;font-size:15px;cursor:pointer">{{ c.label }}</button>
-                </sc-for>
-              </div>
-              <p style="margin:18px 0 8px;font-weight:600">Add to your trip</p>
-              <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px">
-                <sc-for list="{{ addons }}" as="a" hint-placeholder-count="5">
-                  <li><label style="display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer"><input type="checkbox" checked="{{ a.on }}" onChange="{{ a.toggle }}"><span style="flex:1">{{ a.label }}</span><span style="font-size:14px;color:#4F5B64">{{ a.extra }}</span></label></li>
-                </sc-for>
-              </ul>
-            </fieldset>
-
-            <fieldset style="margin:0;padding:0;border:0;min-width:0">
-              <legend style="padding:0;margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B4441A">4 · Where we send your quote</legend>
-              <div style="display:flex;flex-wrap:wrap;gap:16px">
-                <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-weight:600">Your name
-                  <input type="text" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" style="min-height:52px;padding:0 14px;border:1.5px solid #B9C0C5;border-radius:8px;font-size:17px;color:#13202A">
-                </label>
-                <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-weight:600">Email
-                  <input type="email" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" aria-invalid="{{ emailInvalid }}" aria-describedby="tm-err" style="min-height:52px;padding:0 14px;border:1.5px solid {{ emailBd }};border-radius:8px;font-size:17px;color:#13202A">
-                </label>
-              </div>
-              <label style="margin-top:16px;display:flex;flex-direction:column;gap:6px;font-weight:600">Anything else we should know?
-                <textarea rows="3" value="{{ note }}" onChange="{{ setNote }}" style="padding:12px 14px;border:1.5px solid #B9C0C5;border-radius:8px;font-size:17px;color:#13202A;resize:vertical"></textarea>
-              </label>
-              <p id="tm-err" role="alert" style="margin:10px 0 0;min-height:0;color:#A4321A;font-weight:600">{{ formErr }}</p>
-            </fieldset>
-
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(19,32,42,.14);padding-top:22px">
-              <p style="margin:0;flex:1 1 260px;font-size:15px;color:#3E4952"><span style="display:block;font-weight:700;color:#13202A">Price: quoted personally by our Kathmandu office</span>{{ summary }}</p>
-              <button type="button" onClick="{{ send }}" style="min-height:56px;padding:0 28px;border:0;border-radius:8px;background:#B4441A;color:#fff;font-size:17px;font-weight:600;cursor:pointer" style-hover="background:#973713">Send my trip request</button>
-            </div>
-          </div>
-        </sc-if>
-        <sc-if value="{{ sent }}">
-          <div role="status" style="padding:clamp(28px,4vw,48px)">
-            <span aria-hidden="true" style="display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#E3EFE8;color:#245A40"><svg width="30" height="30" viewBox="0 0 18 18"><path d="M3.5 9.5 7.5 13.5 14.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-            <h3 style="margin:20px 0 12px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.4vw,44px);line-height:1.05">{{ sentTitle }}</h3>
-            <p style="margin:0 0 20px;color:#3E4952;max-width:52ch">Our Kathmandu office will email <strong style="color:#13202A">{{ email }}</strong> with a day-by-day itinerary and a personal quote. Want to talk sooner? Message us on WhatsApp.</p>
-            <p style="margin:0 0 28px;padding:14px 16px;border-radius:10px;background:#F6F2EA;font-size:15px">{{ summary }}</p>
-            <div style="display:flex;flex-wrap:wrap;gap:12px">
-              <a href="https://wa.me/9779851087925" style="display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:8px;background:#13202A;color:#fff;font-weight:600;text-decoration:none" style-hover="background:#0B141B;color:#fff">Chat on WhatsApp</a>
-              <button type="button" onClick="{{ editRequest }}" style="min-height:52px;padding:0 22px;border:1.5px solid #13202A;border-radius:8px;background:#fff;color:#13202A;font-weight:600;cursor:pointer">Edit my request</button>
-            </div>
-          </div>
-        </sc-if>
-      </div>
+      <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+        <li style="display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:12px;padding:18px 20px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#13202A;color:#fff;display:grid;place-items:center;font-weight:700">1</span><span><strong style="display:block">Sketch your trip</strong><span style="color:#4F5B64">Region, season, group, pace and extras.</span></span></li>
+        <li style="display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:12px;padding:18px 20px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#13202A;color:#fff;display:grid;place-items:center;font-weight:700">2</span><span><strong style="display:block">Get your itinerary and quote</strong><span style="color:#4F5B64">Prepared by hand by our team in Kathmandu.</span></span></li>
+        <li style="display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:12px;padding:18px 20px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#13202A;color:#fff;display:grid;place-items:center;font-weight:700">3</span><span><strong style="display:block">Fine-tune it together</strong><span style="color:#4F5B64">By email or WhatsApp, until it's right.</span></span></li>
+      </ol>
     </div>
   </section>
 
-  <section id="reviews" aria-labelledby="rev-title" style="background:#13202A;color:#fff">
+  <section id="reviews" class="on-dark" aria-labelledby="rev-title" style="background:#13202A;color:#fff">
     <div style="max-width:1280px;margin:0 auto;padding:96px 24px">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:40px">
         <div data-reveal="up">
@@ -525,13 +426,13 @@ input[type=checkbox]{accent-color:#B4441A;width:20px;height:20px;margin:0;flex:n
     </ul>
   </section>
 
-  <section aria-labelledby="news-title" style="background:#B4441A;color:#fff">
+  <section class="on-accent" aria-labelledby="news-title" style="background:#B4441A;color:#fff">
     <div style="max-width:1280px;margin:0 auto;padding:56px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px">
-      <div data-reveal="left" style="max-width:520px">
+      <div data-reveal="up" style="max-width:520px">
         <h2 id="news-title" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.05">Trail notes from Kathmandu</h2>
         <p style="margin:8px 0 0">New departures, seasonal tips and stories from the Himalaya, straight to your inbox.</p>
       </div>
-      <div data-reveal="right" style="flex:1 1 380px;max-width:540px">
+      <div data-reveal="up" style="flex:1 1 380px;max-width:540px">
         <label for="news-email" style="display:block;font-size:14px;font-weight:700;margin-bottom:8px">Email address</label>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
           <input id="news-email" type="email" autocomplete="email" value="{{ news }}" onChange="{{ setNews }}" style="flex:1 1 220px;min-height:52px;padding:0 16px;border:0;border-radius:8px;font-size:17px;color:#13202A">
@@ -543,14 +444,14 @@ input[type=checkbox]{accent-color:#B4441A;width:20px;height:20px;margin:0;flex:n
   </section>
 </main>
 
-<footer style="background:#0E1820;color:#C5CED4;font-size:15px">
+<footer class="on-dark" style="background:#0E1820;color:#C5CED4;font-size:15px">
   <div style="max-width:1280px;margin:0 auto;padding:72px 24px 32px">
     <div style="display:flex;flex-wrap:wrap;gap:40px 48px">
       <div style="flex:1 1 300px;max-width:380px">
-        <a href="#top" aria-label="Yatri Trekking, back to top" style="display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none">
-          <span class="ph-logo" style="display:block;width:48px;height:48px;flex:none"></span>
-          <span style="font-family:'Instrument Serif',serif;font-size:28px">Yatri Trekking</span>
+        <a href="#top" aria-label="Yatri Trekking, back to top" style="display:inline-block;padding:10px 14px;border-radius:10px;background:#F6F2EA;text-decoration:none">
+          <img src="images/brand/logo.svg" alt="" class="logo-img"></img>
         </a>
+        <p style="margin:12px 0 0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E9B44C">Spirit of the Himalaya</p>
         <p style="margin:16px 0 20px">A direct, local travel agency in Kathmandu. Tailor-made programs in Nepal, Bhutan and Tibet, with no intermediaries.</p>
         <a href="#tailor-made" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;background:#B4441A;color:#fff;font-weight:600;text-decoration:none" style-hover="background:#973713;color:#fff">Plan a custom trip</a>
         <p style="margin:24px 0 0;display:flex;gap:16px">
@@ -610,6 +511,139 @@ input[type=checkbox]{accent-color:#B4441A;width:20px;height:20px;margin:0;flex:n
   </div>
 </footer>
 
+<sc-if value="{{ tmOpen }}">
+  <div class="tm-overlay" onMouseDown="{{ overlayDown }}" style="position:fixed;inset:0;z-index:90;background:rgba(13,22,29,.66);display:flex;align-items:center;justify-content:center;padding:24px">
+    <div ref="{{ dlgRef }}" role="dialog" aria-modal="true" aria-labelledby="tm-dlg-title" onKeyDown="{{ dlgKey }}" class="tm-sheet">
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:none;padding:18px 20px 16px;border-bottom:1px solid rgba(19,32,42,.14)">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+            <div style="min-width:0">
+              <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B4441A">Step {{ step }} of 4</p>
+              <h2 id="tm-dlg-title" tabIndex="-1" style="margin:4px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(28px,4vw,38px);line-height:1.05;outline:none">{{ stepTitle }}</h2>
+            </div>
+            <button type="button" onClick="{{ closeBuilder }}" aria-label="Close the trip builder" style="flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid #7D8891;background:#fff;color:#13202A;font-size:18px;cursor:pointer" style-hover="background:#13202A;color:#fff;border-color:#13202A">✕</button>
+          </div>
+          <ol aria-label="Steps" style="margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+            <sc-for list="{{ stepsNav }}" as="sn" hint-placeholder-count="4">
+              <li><button type="button" onClick="{{ sn.go }}" aria-current="{{ sn.current }}" style="width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;font-size:13px;font-weight:700;line-height:1.25;color:{{ sn.fg }};cursor:pointer"><span aria-hidden="true" style="display:block;height:4px;border-radius:2px;margin-bottom:8px;background:{{ sn.bar }}"></span>{{ sn.label }}</button></li>
+            </sc-for>
+          </ol>
+        </div>
+
+        <div ref="{{ bodyRef }}" style="flex:1;min-height:0;overflow-y:auto;padding:22px 20px 28px">
+          <sc-if value="{{ hasDeparture }}">
+            <p style="margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:8px;background:#13202A;color:#fff;font-size:15px"><span>Fixed departure: {{ departure }}</span><button type="button" onClick="{{ clearDeparture }}" aria-label="Remove the fixed departure" style="border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;min-width:44px;min-height:44px">✕</button></p>
+          </sc-if>
+
+          <sc-if value="{{ isStep1 }}">
+            <ul aria-label="Regions" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px">
+              <sc-for list="{{ tripCards }}" as="t" hint-placeholder-count="9">
+                <li><button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="position:relative;width:100%;height:100%;min-height:96px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 40px 14px 16px;border-radius:12px;border:2px solid {{ t.bd }};background:{{ t.bg }};color:#13202A;text-align:left;cursor:pointer" style-hover="border-color:#13202A">
+                  <span style="font-weight:700;font-size:16px;line-height:1.3">{{ t.label }}</span>
+                  <span style="font-size:14px;color:#4F5B64;line-height:1.35">{{ t.blurb }}</span>
+                  <span style="font-size:13px;font-weight:700;color:#13202A">{{ t.daysText }}</span>
+                  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="position:absolute;top:12px;right:12px;color:#B4441A;opacity:{{ t.check }}"><path d="M3.5 9.5 7.5 13.5 14.5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button></li>
+              </sc-for>
+            </ul>
+          </sc-if>
+
+          <sc-if value="{{ isStep2 }}">
+            <p id="when-label" style="margin:0 0 8px;font-weight:700">Season</p>
+            <div role="group" aria-labelledby="when-label" style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ whens }}" as="w" hint-placeholder-count="5">
+                <button type="button" aria-pressed="{{ w.pressed }}" onClick="{{ w.pick }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid {{ w.bd }};background:{{ w.bg }};color:{{ w.fg }};font-weight:600;font-size:15px;cursor:pointer">{{ w.label }}</button>
+              </sc-for>
+            </div>
+            <div role="group" aria-labelledby="trav-label" style="margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+              <span id="trav-label" style="font-weight:700">Travelers</span>
+              <span style="display:flex;align-items:center;border:1.5px solid #7D8891;border-radius:8px;min-height:52px">
+                <button type="button" onClick="{{ decT }}" aria-label="Fewer travelers" style="width:52px;height:50px;border:0;background:transparent;font-size:22px;color:#13202A;cursor:pointer">−</button>
+                <output aria-live="polite" style="min-width:40px;text-align:center;font-size:18px;font-weight:700">{{ travelers }}</output>
+                <button type="button" onClick="{{ incT }}" aria-label="More travelers" style="width:52px;height:50px;border:0;background:transparent;font-size:22px;color:#13202A;cursor:pointer">+</button>
+              </span>
+            </div>
+            <div style="margin-top:24px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label for="tm-days" style="font-weight:700">Days you have</label><output for="tm-days" style="font-family:'Instrument Serif',serif;font-size:30px;line-height:1">{{ daysText }}</output></div>
+              <input id="tm-days" type="range" min="5" max="35" step="1" value="{{ days }}" onChange="{{ setDays }}" aria-valuetext="{{ daysText }}" style="width:100%;margin:12px 0 0">
+            </div>
+            <p role="status" style="margin:16px 0 0;padding:12px 14px;border-radius:8px;font-size:15px;font-weight:600;background:{{ fitBg }};color:{{ fitFg }}">{{ fitMsg }}</p>
+          </sc-if>
+
+          <sc-if value="{{ isStep3 }}">
+            <p id="pace-label" style="margin:0 0 8px;font-weight:700">Pace</p>
+            <div role="group" aria-labelledby="pace-label" style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ paces }}" as="p" hint-placeholder-count="3">
+                <button type="button" aria-pressed="{{ p.pressed }}" onClick="{{ p.pick }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};font-weight:600;font-size:15px;cursor:pointer">{{ p.label }}</button>
+              </sc-for>
+            </div>
+            <p id="comfort-label" style="margin:22px 0 8px;font-weight:700">Where you sleep on the trail</p>
+            <div role="group" aria-labelledby="comfort-label" style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ comforts }}" as="c" hint-placeholder-count="3">
+                <button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:600;font-size:15px;cursor:pointer">{{ c.label }}</button>
+              </sc-for>
+            </div>
+            <p style="margin:22px 0 8px;font-weight:700">Add to your trip</p>
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px">
+              <sc-for list="{{ addons }}" as="a" hint-placeholder-count="5">
+                <li><label style="display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;border-bottom:1px solid rgba(19,32,42,.1)"><input type="checkbox" checked="{{ a.on }}" onChange="{{ a.toggle }}"><span style="flex:1">{{ a.label }}</span><span style="font-size:14px;color:#4F5B64">{{ a.extra }}</span></label></li>
+              </sc-for>
+            </ul>
+          </sc-if>
+
+          <sc-if value="{{ isStep4 }}">
+            <div style="background:#F6F2EA;border-radius:12px;padding:18px 20px">
+              <p style="margin:0 0 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4F5B64"><span>Suggested outline</span><span style="color:#13202A">{{ suggestedText }}</span></p>
+              <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+                <sc-for list="{{ outline }}" as="o" hint-placeholder-count="5">
+                  <li style="display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.4"><span style="font-weight:700;color:{{ o.color }}">{{ o.range }}</span><span>{{ o.text }}</span></li>
+                </sc-for>
+              </ol>
+              <p style="margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(19,32,42,.12);font-size:15px;color:#3E4952">{{ summary }}</p>
+            </div>
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:16px">
+              <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-weight:700">Your name
+                <input type="text" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" style="min-height:52px;padding:0 14px;border:1.5px solid #7D8891;border-radius:8px;font-size:17px;font-weight:400;color:#13202A">
+              </label>
+              <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-weight:700">Email
+                <input type="email" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" aria-invalid="{{ emailInvalid }}" aria-describedby="tm-err" style="min-height:52px;padding:0 14px;border:1.5px solid {{ emailBd }};border-radius:8px;font-size:17px;font-weight:400;color:#13202A">
+              </label>
+            </div>
+            <label style="margin-top:16px;display:flex;flex-direction:column;gap:6px;font-weight:700">Anything else we should know?
+              <textarea rows="3" value="{{ note }}" onChange="{{ setNote }}" style="padding:12px 14px;border:1.5px solid #7D8891;border-radius:8px;font-size:17px;font-weight:400;color:#13202A;resize:vertical"></textarea>
+            </label>
+            <p id="tm-err" role="alert" style="margin:10px 0 0;color:#A4321A;font-weight:700">{{ formErr }}</p>
+            <p style="margin:10px 0 0;font-size:15px;font-weight:700">Price: quoted personally by our Kathmandu office.</p>
+          </sc-if>
+        </div>
+
+        <div style="flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 20px;border-top:1px solid rgba(19,32,42,.14);background:#fff">
+          <p style="margin:0;flex:1 1 200px;min-width:0;font-size:14px;color:#3E4952"><strong style="color:#13202A">{{ tripLabel }}</strong> · {{ suggestedText }}</p>
+          <div style="display:flex;gap:10px;margin-left:auto">
+            <sc-if value="{{ canBack }}"><button type="button" onClick="{{ back }}" style="min-height:52px;padding:0 20px;border:1.5px solid #13202A;border-radius:8px;background:#fff;color:#13202A;font-weight:600;font-size:16px;cursor:pointer" style-hover="background:#F1EBE0">Back</button></sc-if>
+            <sc-if value="{{ notLast }}"><button type="button" onClick="{{ nextStep }}" style="min-height:52px;padding:0 22px;border:0;border-radius:8px;background:#B4441A;color:#fff;font-weight:700;font-size:16px;cursor:pointer" style-hover="background:#973713">{{ nextLabel }}</button></sc-if>
+            <sc-if value="{{ isLast }}"><button type="button" onClick="{{ send }}" style="min-height:52px;padding:0 22px;border:0;border-radius:8px;background:#B4441A;color:#fff;font-weight:700;font-size:16px;cursor:pointer" style-hover="background:#973713">Send my request</button></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ sent }}">
+        <div style="flex:1;min-height:0;overflow-y:auto;padding:clamp(28px,5vw,48px)">
+          <span aria-hidden="true" style="display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#E3EFE8;color:#245A40"><svg width="30" height="30" viewBox="0 0 18 18"><path d="M3.5 9.5 7.5 13.5 14.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <h2 id="tm-dlg-title" tabIndex="-1" role="status" style="margin:20px 0 12px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,4vw,44px);line-height:1.05;outline:none">{{ sentTitle }}</h2>
+          <p style="margin:0 0 20px;color:#3E4952;max-width:52ch">Our Kathmandu office will email <strong style="color:#13202A">{{ email }}</strong> with a day-by-day itinerary and a personal quote. Want to talk sooner? Message us on WhatsApp.</p>
+          <p style="margin:0 0 28px;padding:14px 16px;border-radius:10px;background:#F6F2EA;font-size:15px">{{ summary }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a href="https://wa.me/9779851087925" style="display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:8px;background:#13202A;color:#fff;font-weight:600;text-decoration:none" style-hover="background:#0B141B;color:#fff">Chat on WhatsApp</a>
+            <button type="button" onClick="{{ editRequest }}" style="min-height:52px;padding:0 22px;border:1.5px solid #13202A;border-radius:8px;background:#fff;color:#13202A;font-weight:600;cursor:pointer">Edit my request</button>
+            <button type="button" onClick="{{ closeBuilder }}" style="min-height:52px;padding:0 22px;border:0;border-radius:8px;background:transparent;color:#13202A;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Close</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
 <a ref="{{ fabRef }}" href="https://wa.me/9779851087925" style="position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:10px;background:#13202A;color:#fff;text-decoration:none;font-weight:600;padding:14px 20px;border-radius:999px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility .3s" style-hover="background:#B4441A;color:#fff"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 17.5 4.7 14A7.5 7.5 0 1 1 7.6 16.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path></svg>Plan on WhatsApp</a>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
@@ -659,15 +693,15 @@ const REGIONS = [
 ];
 
 const TRIPS = {
-  everest: { label: 'Everest & Khumbu', base: 16, phases: [['Arrive in Kathmandu, trip briefing', 2], ['Fly to Lukla, trek to Namche Bazaar', 3], ['Tengboche and Dingboche, acclimatization', 4], ['Everest Base Camp and Kala Patthar', 3], ['Down to Lukla, fly back to Kathmandu', 4]] },
-  annapurna: { label: 'Annapurna Circuit', base: 18, phases: [['Arrive in Kathmandu', 2], ['Drive to Besisahar, trek to Chame', 3], ['Manang, acclimatization days', 4], ['Over the Thorong La (5,416 m) to Muktinath', 3], ['Kali Gandaki valley and Pokhara', 4], ['Return to Kathmandu', 2]] },
-  manaslu: { label: 'Manaslu Circuit', base: 17, phases: [['Arrive in Kathmandu', 2], ['Drive to Machha Khola', 2], ['Up the Budhi Gandaki to Samagaon', 6], ['Acclimatize, cross the Larkya La (5,106 m)', 4], ['Bimthang to Dharapani, drive back', 3]] },
-  mustang: { label: 'Upper Mustang', base: 14, phases: [['Arrive in Kathmandu', 2], ['Pokhara, fly to Jomsom', 2], ['Kagbeni to Lo Manthang', 5], ['Lo Manthang, caves and monasteries', 2], ['Back via Jomsom and Pokhara', 3]] },
-  langtang: { label: 'Langtang & Gosainkunda', base: 12, phases: [['Arrive in Kathmandu', 2], ['Drive to Syabrubesi', 1], ['Langtang valley to Kyanjin Gompa', 4], ['The Gosainkunda lakes', 3], ['Return to Kathmandu', 2]] },
-  kanchenjunga: { label: 'Kanchenjunga base camps', base: 22, phases: [['Arrive in Kathmandu', 2], ['Fly to Bhadrapur, drive to Taplejung', 2], ['North route to Pang Pema base camp', 9], ['Cross to the south base camp', 5], ['Return to Kathmandu', 4]] },
-  bhutan: { label: 'Bhutan: Druk Path & culture', base: 9, phases: [['Fly into Paro', 1], ['Paro valley and Tiger’s Nest', 2], ['Druk Path trek to Thimphu', 5], ['Departure from Paro', 1]] },
-  tibet: { label: 'Tibet: Kailash kora', base: 15, phases: [['Lhasa, acclimatization and sightseeing', 4], ['Overland west via Shigatse', 4], ['Lake Manasarovar', 1], ['Three-day kora around Mount Kailash', 3], ['Return journey', 3]] },
-  open: { label: 'A route we suggest', base: 14, phases: [['Tell us what you love: views, culture, solitude', 0], ['We propose two or three routes that fit', 0], ['You choose, we build the day-by-day plan', 0]] }
+  everest: { label: 'Everest & Khumbu', blurb: 'Sherpa villages, base camp and Kala Patthar', base: 16, phases: [['Arrive in Kathmandu, trip briefing', 2], ['Fly to Lukla, trek to Namche Bazaar', 3], ['Tengboche and Dingboche, acclimatization', 4], ['Everest Base Camp and Kala Patthar', 3], ['Down to Lukla, fly back to Kathmandu', 4]] },
+  annapurna: { label: 'Annapurna Circuit', blurb: 'Over the Thorong La, down to Pokhara', base: 18, phases: [['Arrive in Kathmandu', 2], ['Drive to Besisahar, trek to Chame', 3], ['Manang, acclimatization days', 4], ['Over the Thorong La (5,416 m) to Muktinath', 3], ['Kali Gandaki valley and Pokhara', 4], ['Return to Kathmandu', 2]] },
+  manaslu: { label: 'Manaslu Circuit', blurb: 'A quieter circuit over the Larkya La', base: 17, phases: [['Arrive in Kathmandu', 2], ['Drive to Machha Khola', 2], ['Up the Budhi Gandaki to Samagaon', 6], ['Acclimatize, cross the Larkya La (5,106 m)', 4], ['Bimthang to Dharapani, drive back', 3]] },
+  mustang: { label: 'Upper Mustang', blurb: 'Walled Lo Manthang and desert canyons', base: 14, phases: [['Arrive in Kathmandu', 2], ['Pokhara, fly to Jomsom', 2], ['Kagbeni to Lo Manthang', 5], ['Lo Manthang, caves and monasteries', 2], ['Back via Jomsom and Pokhara', 3]] },
+  langtang: { label: 'Langtang & Gosainkunda', blurb: 'Tamang villages, close to Kathmandu', base: 12, phases: [['Arrive in Kathmandu', 2], ['Drive to Syabrubesi', 1], ['Langtang valley to Kyanjin Gompa', 4], ['The Gosainkunda lakes', 3], ['Return to Kathmandu', 2]] },
+  kanchenjunga: { label: 'Kanchenjunga base camps', blurb: 'Remote east, north and south base camps', base: 22, phases: [['Arrive in Kathmandu', 2], ['Fly to Bhadrapur, drive to Taplejung', 2], ['North route to Pang Pema base camp', 9], ['Cross to the south base camp', 5], ['Return to Kathmandu', 4]] },
+  bhutan: { label: 'Bhutan: Druk Path & culture', blurb: 'Paro, Tiger\u2019s Nest and the Druk Path', base: 9, phases: [['Fly into Paro', 1], ['Paro valley and Tiger’s Nest', 2], ['Druk Path trek to Thimphu', 5], ['Departure from Paro', 1]] },
+  tibet: { label: 'Tibet: Kailash kora', blurb: 'Lhasa, then around Mount Kailash', base: 15, phases: [['Lhasa, acclimatization and sightseeing', 4], ['Overland west via Shigatse', 4], ['Lake Manasarovar', 1], ['Three-day kora around Mount Kailash', 3], ['Return journey', 3]] },
+  open: { label: 'Not sure yet', blurb: 'Tell us what you love and we suggest routes', base: 14, phases: [['Tell us what you love: views, culture, solitude', 0], ['We propose two or three routes that fit', 0], ['You choose, we build the day-by-day plan', 0]] }
 };
 
 const ADDONS = [
@@ -679,6 +713,8 @@ const ADDONS = [
 ];
 
 const SEASONS = { spring: 'Spring', monsoon: 'Monsoon', autumn: 'Autumn', winter: 'Winter', flex: 'Flexible season' };
+const WHENS = [['spring', 'Spring · Mar–May'], ['autumn', 'Autumn · Sep–Nov'], ['winter', 'Winter · Dec–Feb'], ['monsoon', 'Monsoon · Jun–Aug'], ['flex', 'I\u2019m flexible']];
+const STEPS = [['Where', 'Where would you like to go?', 'Next: When & who'], ['When & who', 'When, and who is coming?', 'Next: Your style'], ['Style', 'How do you like to travel?', 'Next: Review'], ['Review', 'Review and send', '']];
 const PACES = [['relaxed', 'Relaxed'], ['steady', 'Steady'], ['push', 'Challenging']];
 const COMFORTS = [['lodge', 'Teahouse lodges'], ['comfort', 'Comfort lodges'], ['camp', 'Camping']];
 
@@ -721,7 +757,7 @@ class Component extends DCLogic {
       pace: 'steady', comfort: 'lodge',
       addons: { heritage: true, chitwan: false, pokhara: false, flight: false, rafting: false },
       name: '', email: '', note: '', departure: '',
-      sent: false, formErr: '', emailBad: false,
+      sent: false, formErr: '', emailBad: false, tmOpen: false, step: 1,
       news: '', newsMsg: ''
     };
     this.r = {
@@ -730,7 +766,9 @@ class Component extends DCLogic {
       heroImg: (el) => { this.heroImgEl = el; },
       track: (el) => { this.trackEl = el; },
       trackBar: (el) => { this.trackBarEl = el; },
-      fab: (el) => { this.fabEl = el; }
+      fab: (el) => { this.fabEl = el; },
+      dlg: (el) => { this.dlgEl = el; },
+      body: (el) => { this.bodyEl = el; }
     };
     this.fb = {}; this.fp = {}; this.fw = {}; this.fr = {};
     FIELDS.forEach((f) => {
@@ -741,6 +779,9 @@ class Component extends DCLogic {
       };
     });
     this.onPointerDown = this.onPointerDown.bind(this);
+    this.openBuilder = this.openBuilder.bind(this);
+    this.closeBuilder = this.closeBuilder.bind(this);
+    this.dlgKey = this.dlgKey.bind(this);
     this.onScroll = this.onScroll.bind(this);
     this.onResize = this.onResize.bind(this);
     this.onKey = this.onKey.bind(this);
@@ -769,11 +810,13 @@ class Component extends DCLogic {
     });
     this.onScroll();
     this.updateTrackBar();
+    if (location.hash === '#build') this.openBuilder();
   }
 
   componentDidUpdate() { this.scan(); }
 
   componentWillUnmount() {
+    document.documentElement.style.overflow = '';
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onResize);
     document.removeEventListener('keydown', this.onKey);
@@ -922,7 +965,7 @@ class Component extends DCLogic {
         label: f.label, icon: f.icon, valueLabel: cur[1], open,
         labelId: 'find-' + f.id + '-label', btnId: 'find-' + f.id + '-btn', panelId: 'find-' + f.id + '-panel',
         rot: open ? 180 : 0,
-        bd: open ? '#13202A' : '#B9C0C5',
+        bd: open ? '#13202A' : '#7D8891',
         ring: open ? '0 0 0 4px rgba(180,68,26,.16)' : 'none',
         pos: s.fUp ? 'bottom:calc(100% + 8px)' : 'top:calc(100% + 8px)',
         btnRef: this.fr[f.id].btn, panelRef: this.fr[f.id].panel, wrapRef: this.fr[f.id].wrap,
@@ -962,7 +1005,45 @@ class Component extends DCLogic {
 
   enquire(d) {
     const extra = this.addonDays(this.state.addons);
-    this.setState({ trip: d.trip, when: d.season, departure: d.range, days: Math.min(35, d.days + extra), sent: false, formErr: '' }, () => this.goTo('tailor-made'));
+    this.openBuilder({ trip: d.trip, when: d.season, departure: d.range, days: Math.min(35, d.days + extra) });
+  }
+
+  openBuilder(preset) {
+    this.lastFocus = document.activeElement;
+    const p = preset && typeof preset === 'object' && !preset.nativeEvent && !preset.target ? preset : {};
+    this.setState({ ...p, tmOpen: true, step: 1, sent: false, formErr: '', emailBad: false, menu: null, mobileOpen: false, fOpen: null }, () => {
+      document.documentElement.style.overflow = 'hidden';
+      this.focusTitle();
+    });
+  }
+
+  closeBuilder() {
+    this.setState({ tmOpen: false }, () => {
+      document.documentElement.style.overflow = '';
+      const f = this.lastFocus;
+      if (f && f.focus && document.contains(f)) f.focus();
+    });
+  }
+
+  focusTitle() {
+    const h = document.getElementById('tm-dlg-title');
+    if (h) h.focus({ preventScroll: true });
+    if (this.bodyEl) this.bodyEl.scrollTop = 0;
+  }
+
+  goStep(n) {
+    this.setState({ step: Math.max(1, Math.min(4, n)), formErr: '' }, () => this.focusTitle());
+  }
+
+  dlgKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.closeBuilder(); return; }
+    if (e.key !== 'Tab' || !this.dlgEl) return;
+    const list = Array.prototype.slice.call(this.dlgEl.querySelectorAll('button:not([disabled]), a[href], input, select, textarea'))
+      .filter((el) => el.getClientRects().length > 0);
+    if (!list.length) return;
+    const first = list[0], last = list[list.length - 1], cur = document.activeElement;
+    if (e.shiftKey && (cur === first || (cur && cur.id === 'tm-dlg-title'))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
   }
 
   renderVals() {
@@ -1032,7 +1113,7 @@ class Component extends DCLogic {
 
     const seg = (list, curVal, key) => list.map(([id, label]) => {
       const on = curVal === id;
-      return { label, pressed: on, bg: on ? '#13202A' : '#fff', fg: on ? '#fff' : '#13202A', bd: on ? '#13202A' : '#B9C0C5', pick: () => this.setState({ [key]: id }) };
+      return { label, pressed: on, bg: on ? '#13202A' : '#fff', fg: on ? '#fff' : '#13202A', bd: on ? '#13202A' : '#7D8891', pick: () => this.setState({ [key]: id }) };
     });
     const addons = ADDONS.map((a) => ({
       label: a.label, on: !!s.addons[a.id],
@@ -1076,7 +1157,8 @@ class Component extends DCLogic {
           this.setState({ finderMsg: 'Showing ' + dl + (du ? ', ' + du : '') + '.' }, () => this.goTo('treks'));
         } else {
           const t = s.dest === 'bhutan' ? 'bhutan' : s.dest === 'tibet' ? 'tibet' : 'open';
-          this.setState({ trip: t, sent: false, finderMsg: 'We’ve started a ' + dl + ' trip for you below.' }, () => this.goTo('tailor-made'));
+          this.setState({ finderMsg: 'Let’s build your ' + dl + ' trip.' });
+          this.openBuilder({ trip: t });
         }
       },
 
@@ -1105,7 +1187,7 @@ class Component extends DCLogic {
       setName: (e) => this.setState({ name: e.target.value }),
       setEmail: (e) => this.setState({ email: e.target.value, emailBad: false, formErr: '' }),
       setNote: (e) => this.setState({ note: e.target.value }),
-      emailInvalid: s.emailBad, emailBd: s.emailBad ? '#A4321A' : '#B9C0C5',
+      emailInvalid: s.emailBad, emailBd: s.emailBad ? '#A4321A' : '#7D8891',
       formErr: s.formErr,
       summary,
       send: () => {
@@ -1113,11 +1195,35 @@ class Component extends DCLogic {
           this.setState({ emailBad: true, formErr: 'Please add a valid email so we can send your itinerary and quote.' });
           return;
         }
-        this.setState({ sent: true, formErr: '', emailBad: false });
+        this.setState({ sent: true, formErr: '', emailBad: false }, () => this.focusTitle());
       },
       notSent: !s.sent, sent: s.sent,
+      tmOpen: s.tmOpen,
+      openBuilder: () => this.openBuilder(),
+      closeBuilder: () => this.closeBuilder(),
+      overlayDown: (e) => { if (e.target === e.currentTarget) this.closeBuilder(); },
+      dlgRef: this.r.dlg, bodyRef: this.r.body, dlgKey: this.dlgKey,
+      step: s.step, stepTitle: STEPS[s.step - 1][1], nextLabel: STEPS[s.step - 1][2],
+      isStep1: s.step === 1, isStep2: s.step === 2, isStep3: s.step === 3, isStep4: s.step === 4,
+      canBack: s.step > 1, notLast: s.step < 4, isLast: s.step === 4,
+      back: () => this.goStep(this.state.step - 1),
+      nextStep: () => this.goStep(this.state.step + 1),
+      stepsNav: STEPS.map(([label], i) => {
+        const n = i + 1;
+        return { label, current: n === s.step ? 'step' : false, fg: n === s.step ? '#13202A' : '#4F5B64', bar: n <= s.step ? '#B4441A' : '#D9D0C1', go: () => this.goStep(n) };
+      }),
+      tripLabel: trip.label,
+      tripCards: Object.keys(TRIPS).map((k) => {
+        const t = TRIPS[k];
+        const on = s.trip === k;
+        return { label: t.label, blurb: t.blurb, daysText: k === 'open' ? 'Any length' : 'About ' + t.base + ' days', on, check: on ? 1 : 0, bd: on ? '#B4441A' : '#7D8891', bg: on ? '#F8E9DF' : '#fff', pick: () => this.setState({ trip: k }) };
+      }),
+      whens: WHENS.map(([id, label]) => {
+        const on = s.when === id;
+        return { label, pressed: on, bg: on ? '#13202A' : '#fff', fg: on ? '#fff' : '#13202A', bd: on ? '#13202A' : '#7D8891', pick: () => this.setState({ when: id }) };
+      }),
       sentTitle: first ? 'Thank you, ' + first + '!' : 'Thank you!',
-      editRequest: () => this.setState({ sent: false }),
+      editRequest: () => this.setState({ sent: false, step: 1 }, () => this.focusTitle()),
 
       news: s.news, newsMsg: s.newsMsg,
       setNews: (e) => this.setState({ news: e.target.value, newsMsg: '' }),
