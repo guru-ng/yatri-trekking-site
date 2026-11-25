@@ -1,7 +1,7 @@
 # Yatri Trekking website redesign (English)
 
 Homepage design for [en.yatritrekking.com](https://en.yatritrekking.com) and the photos it uses.
-
+the currently live page https://guru-ng.github.io/yatri-trekking-site/ 
 ```
 Yatri Trekking Home.dc.html   the homepage design (synced with the Claude design canvas)
 images/                       every photo the page uses, at fixed names and paths
