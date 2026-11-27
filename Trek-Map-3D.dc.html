@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D trek map of Nepal | Yatri Trekking</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F2EA;color:#13202A;font-family:Figtree,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+*{box-sizing:border-box}
+a{color:#B4441A}
+a:hover{color:#973713}
+:focus-visible{outline:3px solid #13202A;outline-offset:3px;border-radius:4px}
+.on-dark :focus-visible{outline-color:#E9B44C}
+button,input,textarea{font:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.logo-img{display:block;width:178px;height:53px}
+.tm{display:grid;grid-template-columns:minmax(0,1fr) 440px;height:calc(100vh - 74px);min-height:600px}
+.tm-map-col{position:relative;min-width:0;background:#E4DCCB}
+.tm-map,.tm-map-col>.tm-map.maplibregl-map{position:absolute;inset:0}
+.tm-panel{overflow-y:auto;background:#fff;border-left:1px solid rgba(19,32,42,.12);padding:22px 24px 0}
+.maplibregl-map{overflow:hidden;position:relative;-webkit-tap-highlight-color:transparent}
+.maplibregl-canvas{position:absolute;left:0;top:0}
+.maplibregl-canvas-container.maplibregl-interactive{cursor:grab}
+.maplibregl-canvas-container.maplibregl-interactive:active{cursor:grabbing}
+.maplibregl-canvas-container.maplibregl-touch-zoom-rotate,.maplibregl-canvas-container.maplibregl-touch-zoom-rotate .maplibregl-canvas{touch-action:pan-x pan-y}
+.maplibregl-canvas-container.maplibregl-touch-drag-pan,.maplibregl-canvas-container.maplibregl-touch-drag-pan .maplibregl-canvas{touch-action:pinch-zoom}
+.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan,.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan .maplibregl-canvas{touch-action:none}
+.maplibregl-marker{position:absolute;left:0;top:0;will-change:transform;transition:opacity .3s}
+.maplibregl-canary{background-color:salmon}
+.mk-hide{visibility:hidden!important;pointer-events:none!important}
+.mk-label.pass i{background:#B4441A;border-color:#fff}
+.mk-chip{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;border:2px solid #B4441A;background:#fff;color:#13202A;font:700 14px/1.1 Figtree,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 10px 24px -12px rgba(19,32,42,.75);transition:transform .2s,box-shadow .2s}
+.mk-chip:hover{transform:translateY(-2px);box-shadow:0 0 0 4px rgba(180,68,26,.25),0 10px 24px -12px rgba(19,32,42,.75)}
+.mk-chip .n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#B4441A;color:#fff;font-size:13px}
+.mk-chip.dim{border-color:#7D8891;background:#F6F2EA;color:#3E4952}
+.mk-chip.dim .n{background:#4F5B64}
+.mk-chip.on{background:#B4441A;color:#fff}
+.mk-chip.on .n{background:#fff;color:#B4441A}
+.mk-chip.small{font-size:12px;padding:3px 10px 3px 3px}
+.mk-chip.small .n{min-width:22px;height:22px;font-size:14px}
+.mk-label{display:flex;align-items:center;gap:6px;pointer-events:none;font:700 12px/1.15 Figtree,sans-serif;color:#13202A;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 6px #fff,0 0 8px #fff}
+.mk-label small{font-weight:500;font-size:11px}
+.mk-label i{display:block;width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid #13202A;flex:none}
+.mk-label.city i{width:9px;height:9px;background:#13202A;border-color:#fff}
+.mk-peak{display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;font:700 12px/1.1 Figtree,sans-serif;color:#13202A;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 6px #fff,0 0 8px #fff}
+.mk-peak small{font-weight:500;font-size:11px}
+.mk-hiker{width:20px;height:20px;border-radius:50%;background:#B4441A;border:3px solid #fff;box-shadow:0 0 0 7px rgba(180,68,26,.28),0 6px 14px -4px rgba(0,0,0,.5)}
+.mk-off{display:none!important}
+@media (max-width:1023px){
+  .tm{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
+  .tm-map-col{height:64vh;min-height:440px}
+  .tm-panel{border-left:0;border-top:1px solid rgba(19,32,42,.12);overflow:visible}
+}
+@media (max-width:640px){.logo-img{width:125px;height:37px}.hide-sm{display:none!important}.mk-chip{font-size:12px}.mk-peak small,.mk-label small{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+
+<a href="#panel" style="position:absolute;left:-9999px;top:8px;z-index:100;background:#13202A;color:#fff;padding:12px 18px;border-radius:6px;font-weight:600;text-decoration:none" style-focus="left:16px">Skip to the trip finder</a>
+
+<header style="min-height:74px;background:#F6F2EA;border-bottom:1px solid rgba(19,32,42,.12)">
+  <div style="min-height:74px;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap">
+    <a href="Yatri Trekking Home.dc.html" aria-label="Yatri Trekking, home" style="display:block;flex:none"><img src="images/brand/logo.svg" alt="" class="logo-img"></img></a>
+    <nav aria-label="Trek map" style="display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;justify-content:flex-end">
+      <a href="Yatri Trekking Home.dc.html" class="hide-sm" style="color:#13202A;font-weight:600;text-decoration:underline;text-underline-offset:4px" style-hover="color:#B4441A">← Home</a>
+      <a href="Live-Build.dc.html" class="hide-sm" style="color:#13202A;font-weight:600;text-decoration:underline;text-underline-offset:4px" style-hover="color:#B4441A">Classic planner</a>
+      <a href="https://wa.me/9779851087925" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:#13202A;color:#fff;font-weight:600;text-decoration:none" style-hover="background:#B4441A;color:#fff">Ask on WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main class="tm">
+  <div ref="{{ mapColRef }}" class="tm-map-col">
+    <div ref="{{ mapRef }}" class="tm-map" role="region" aria-label="3D map of Nepal's trekking regions. Every choice on the map is also in the trip finder."></div>
+
+    <nav aria-label="Breadcrumb" style="position:absolute;top:14px;left:14px;right:150px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;pointer-events:none">
+      <sc-for list="{{ crumbs }}" as="c" hint-placeholder-count="1">
+        <span aria-hidden="true" style="display:{{ c.sep }};font-weight:700;color:#13202A;text-shadow:0 0 4px #fff">›</span>
+        <button type="button" onClick="{{ c.go }}" aria-current="{{ c.current }}" style="pointer-events:auto;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:14px;box-shadow:0 8px 20px -12px rgba(19,32,42,.8);cursor:pointer">{{ c.label }}</button>
+      </sc-for>
+    </nav>
+
+    <div style="position:absolute;top:14px;right:14px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+      <button type="button" onClick="{{ toggle3d }}" aria-pressed="{{ is3d }}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #13202A;background:{{ dimBg }};color:{{ dimFg }};font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 8px 20px -12px rgba(19,32,42,.8)">3D terrain</button>
+      <sc-if value="{{ isTrek }}">
+        <button type="button" onClick="{{ flyToggle }}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#B4441A;color:#fff;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 8px 20px -10px rgba(180,68,26,.9)" style-hover="background:#973713"><span aria-hidden="true">{{ flyIcon }}</span>{{ flyLabel }}</button>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ flying }}">
+      <div role="status" class="on-dark" style="position:absolute;left:50%;bottom:40px;transform:translateX(-50%);z-index:6;width:min(440px,calc(100% - 28px));padding:12px 16px;border-radius:12px;background:rgba(19,32,42,.9);color:#fff">
+        <p style="margin:0;font-weight:700">{{ flyCaption }}</p>
+        <div aria-hidden="true" style="margin-top:8px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden"><div ref="{{ flyBarRef }}" style="height:100%;width:0%;background:#E9B44C"></div></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ notice }}">
+      <p role="status" style="position:absolute;left:14px;bottom:40px;z-index:6;max-width:min(380px,calc(100% - 28px));margin:0;padding:10px 14px;border-radius:10px;background:#fff;color:#13202A;font-size:14px;font-weight:600;box-shadow:0 10px 30px -16px rgba(19,32,42,.7)">{{ noticeText }}</p>
+    </sc-if>
+    <sc-if value="{{ mapFailed }}">
+      <div style="position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:24px;background:#EFE7D8">
+        <div style="max-width:420px;text-align:center">
+          <p style="margin:0 0 8px;font-family:'Instrument Serif',serif;font-size:32px;line-height:1.1">The 3D map can't load here</p>
+          <p style="margin:0 0 18px;color:#3E4952">Your browser or connection couldn't start it. The trip finder beside the map still works, or try the classic planner.</p>
+          <a href="Live-Build.dc.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;background:#B4441A;color:#fff;font-weight:700;text-decoration:none" style-hover="background:#973713;color:#fff">Open the classic planner</a>
+        </div>
+      </div>
+    </sc-if>
+
+    <p style="position:absolute;left:8px;bottom:6px;z-index:5;margin:0;padding:2px 8px;border-radius:4px;background:rgba(246,242,234,.9);font-size:11px;color:#3E4952">Terrain: Mapzen Terrain Tiles on AWS Open Data · Border: Natural Earth · MapLibre</p>
+  </div>
+
+  <aside id="panel" ref="{{ panelRef }}" class="tm-panel" aria-label="Trip finder">
+    <sc-if value="{{ isNepal }}" hint-placeholder-val="{{ true }}">
+      <p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B4441A">Trek map · Nepal</p>
+      <h1 id="tm-h-nepal" tabIndex="-1" style="margin:0 0 8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.02;outline:none">Where would you like to trek?</h1>
+      <p style="margin:0 0 20px;color:#3E4952">Tap a region on the map, or narrow it down with the filters.</p>
+      <sc-for list="{{ filterGroups }}" as="g" hint-placeholder-count="4">
+        <fieldset style="margin:0 0 16px;padding:0;border:0;min-width:0">
+          <legend style="padding:0;margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4F5B64">{{ g.title }}</legend>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ g.chips }}" as="c">
+              <button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.toggle }}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:600;font-size:14px;cursor:pointer">{{ c.label }}</button>
+            </sc-for>
+          </div>
+        </fieldset>
+      </sc-for>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px;padding-top:14px;border-top:1px solid rgba(19,32,42,.12)">
+        <p role="status" style="margin:0;font-weight:700">{{ matchText }}</p>
+        <sc-if value="{{ anyFilter }}"><button type="button" onClick="{{ clearFilters }}" style="min-height:40px;padding:0 4px;border:0;background:none;color:#13202A;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Clear filters</button></sc-if>
+      </div>
+      <ul style="margin:0 0 24px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ results }}" as="t" hint-placeholder-count="6">
+          <li><button type="button" onClick="{{ t.go }}" style="width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 16px;border-radius:12px;border:1.5px solid #D9D0C1;background:#fff;color:#13202A;text-align:left;cursor:pointer" style-hover="border-color:#13202A;background:#FBF8F3">
+            <span style="min-width:0"><strong style="display:block;font-size:16px">{{ t.name }}</strong><span style="display:block;font-size:14px;color:#4F5B64">{{ t.meta }}</span></span>
+            <span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:{{ t.dbg }};color:{{ t.dfg }}">{{ t.difficulty }}</span>
+          </button></li>
+        </sc-for>
+      </ul>
+      <h2 style="margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4F5B64">Or pick a region</h2>
+      <ul style="margin:0 0 28px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ regionList }}" as="r" hint-placeholder-count="8">
+          <li><button type="button" onClick="{{ r.go }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;border:0;background:{{ r.bg }};color:#13202A;text-align:left;cursor:pointer" style-hover="background:#F1EBE0">
+            <span style="min-width:0"><strong style="display:block">{{ r.name }}</strong><span style="display:block;font-size:13px;color:#4F5B64">{{ r.blurb }}</span></span>
+            <span style="flex:none;font-size:13px;font-weight:700">{{ r.count }}</span>
+          </button></li>
+        </sc-for>
+      </ul>
+    </sc-if>
+
+    <sc-if value="{{ isRegion }}">
+      <p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B4441A">Region</p>
+      <h1 id="tm-h-region" tabIndex="-1" style="margin:0 0 8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.02;outline:none">{{ regionName }}</h1>
+      <p style="margin:0 0 20px;color:#3E4952">{{ regionBlurb }}</p>
+      <h2 style="margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4F5B64">Treks in this region</h2>
+      <ul style="margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ regionTreks }}" as="t" hint-placeholder-count="3">
+          <li><button type="button" onClick="{{ t.go }}" style="width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 16px;border-radius:12px;border:1.5px solid #D9D0C1;background:#fff;color:#13202A;text-align:left;cursor:pointer" style-hover="border-color:#13202A;background:#FBF8F3">
+            <span style="min-width:0"><strong style="display:block;font-size:16px">{{ t.name }}</strong><span style="display:block;font-size:14px;color:#4F5B64">{{ t.meta }}</span><span style="display:block;font-size:13px;font-weight:600;color:#8A3A12">{{ t.note }}</span></span>
+            <span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:{{ t.dbg }};color:{{ t.dfg }}">{{ t.difficulty }}</span>
+          </button></li>
+        </sc-for>
+      </ul>
+      <button type="button" onClick="{{ goNepal }}" style="min-height:48px;margin-bottom:28px;padding:0 18px;border:1.5px solid #13202A;border-radius:8px;background:#fff;color:#13202A;font-weight:600;cursor:pointer" style-hover="background:#F1EBE0">← Back to all of Nepal</button>
+    </sc-if>
+
+    <sc-if value="{{ isTrek }}">
+      <sc-if value="{{ isPlan }}">
+        <p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B4441A">{{ regionName }}</p>
+        <h1 id="tm-h-trek" tabIndex="-1" style="margin:0 0 10px;font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;line-height:1.04;outline:none">{{ trekName }}</h1>
+        <p style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ trekChips }}" as="c"><span style="font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#F1EBE0">{{ c.t }}</span></sc-for>
+          <span style="font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:{{ trekDbg }};color:{{ trekDfg }}">{{ trekDifficulty }}</span>
+        </p>
+        <dl style="margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+          <div style="display:flex;flex-direction:column-reverse;padding:12px;border-radius:10px;background:#F6F2EA"><dt style="font-size:13px;color:#4F5B64">total days</dt><dd style="margin:0;font-family:'Instrument Serif',serif;font-size:32px;line-height:1">{{ total }}</dd></div>
+          <div style="display:flex;flex-direction:column-reverse;padding:12px;border-radius:10px;background:#F6F2EA"><dt style="font-size:13px;color:#4F5B64">highest point (m)</dt><dd style="margin:0;font-family:'Instrument Serif',serif;font-size:32px;line-height:1">{{ highestShort }}</dd></div>
+          <div style="display:flex;flex-direction:column-reverse;padding:12px;border-radius:10px;background:#F6F2EA"><dt style="font-size:13px;color:#4F5B64">nights above 4,000 m</dt><dd style="margin:0;font-family:'Instrument Serif',serif;font-size:32px;line-height:1">{{ highNights }}</dd></div>
+        </dl>
+        <button type="button" onClick="{{ flyToggle }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-bottom:18px;border:2px solid #13202A;border-radius:10px;background:#fff;color:#13202A;font-weight:700;cursor:pointer" style-hover="background:#13202A;color:#fff"><span aria-hidden="true">{{ flyIcon }}</span>{{ flyLabelLong }}</button>
+
+        <sc-for list="{{ warnings }}" as="w">
+          <p role="status" style="margin:0 0 10px;padding:12px 14px;border-radius:10px;font-size:14px;font-weight:600;background:{{ w.bg }};color:{{ w.fg }}">{{ w.text }}</p>
+        </sc-for>
+
+        <sc-for list="{{ toggleGroups }}" as="g" hint-placeholder-count="2">
+          <div style="margin-bottom:16px">
+            <h2 style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4F5B64">{{ g.title }}</h2>
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px">
+              <sc-for list="{{ g.items }}" as="t">
+                <li><button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:2px solid {{ t.bd }};background:{{ t.bg }};color:#13202A;text-align:left;cursor:pointer" style-hover="border-color:#13202A">
+                  <span aria-hidden="true" style="flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;border:2px solid #B4441A;background:{{ t.boxBg }};color:#fff;font-size:14px;line-height:1">{{ t.mark }}</span>
+                  <span style="flex:1;min-width:0"><strong style="display:block;font-size:15px">{{ t.label }}</strong><span style="display:block;font-size:13px;color:#4F5B64">{{ t.detail }}</span></span>
+                  <span style="flex:none;font-size:13px;font-weight:700;color:#13202A">{{ t.effect }}</span>
+                </button></li>
+              </sc-for>
+            </ul>
+          </div>
+        </sc-for>
+
+        <figure style="margin:4px 0 18px;background:#F6F2EA;border-radius:14px;padding:14px 16px">
+          <figcaption style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4F5B64"><span>Altitude by day</span><span style="color:#13202A;text-transform:none;letter-spacing:0">{{ focusCaption }}</span></figcaption>
+          <div style="position:relative;height:120px;margin-top:10px">
+            <svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+              <path d="{{ altArea }}" fill="#EBD9C9"></path>
+              <path d="M0 {{ y4000 }} H1000" stroke="#7D8891" stroke-width="1.5" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"></path>
+              <path d="{{ altLine }}" fill="none" stroke="#B4441A" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+              <path d="{{ focusLine }}" stroke="#13202A" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+            </svg>
+            <span style="position:absolute;right:0;top:{{ y4000pct }}%;transform:translateY(-120%);font-size:12px;font-weight:600;color:#4F5B64">4,000 m</span>
+            <sc-for list="{{ dots }}" as="d" hint-placeholder-count="12">
+              <span aria-hidden="true" style="position:absolute;left:{{ d.x }}%;top:{{ d.y }}%;width:{{ d.s }}px;height:{{ d.s }}px;transform:translate(-50%,-50%);border-radius:50%;background:{{ d.c }};border:2px solid #fff"></span>
+            </sc-for>
+          </div>
+          <p style="margin:6px 0 0;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#4F5B64"><span>Day 1</span><span>Line: where you sleep · Dots: highest point</span><span>Day {{ total }}</span></p>
+        </figure>
+
+        <h2 style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4F5B64">Day by day</h2>
+        <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px">
+          <sc-for list="{{ days }}" as="d" hint-placeholder-count="12">
+            <li><button type="button" aria-pressed="{{ d.on }}" onClick="{{ d.focus }}" style="width:100%;display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:10px;border:0;background:{{ d.bg }};color:#13202A;text-align:left;cursor:pointer" style-hover="background:#F1EBE0">
+              <span style="font-weight:700;color:#B4441A">Day {{ d.n }}</span>
+              <span style="min-width:0"><span style="display:block;font-weight:600">{{ d.title }}</span><span style="display:block;font-size:13px;color:#4F5B64">{{ d.meta }}</span></span>
+            </button></li>
+          </sc-for>
+        </ol>
+        <p style="margin:14px 0 0;font-size:13px;color:#4F5B64">Draft route drawn from approximate village locations. Exact GPS tracks are coming from our Kathmandu office.</p>
+
+        <div style="position:sticky;bottom:0;margin:18px -24px 0;padding:14px 24px 18px;background:#fff;border-top:1px solid rgba(19,32,42,.12)">
+          <button type="button" onClick="{{ openSend }}" style="width:100%;min-height:56px;border:0;border-radius:10px;background:#B4441A;color:#fff;font-size:17px;font-weight:700;cursor:pointer" style-hover="background:#973713">Send this plan</button>
+          <p style="margin:8px 0 0;font-size:13px;text-align:center;color:#3E4952">Price: quoted personally by our Kathmandu office.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSend }}">
+        <h2 id="tm-send-title" tabIndex="-1" style="margin:0 0 6px;font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;line-height:1.05;outline:none">Send your plan</h2>
+        <p style="margin:0 0 16px;font-size:15px;color:#3E4952">{{ summary }}</p>
+        <p id="tm-season-label" style="margin:0 0 8px;font-weight:700">When would you like to go?</p>
+        <div role="group" aria-labelledby="tm-season-label" style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ seasons }}" as="w" hint-placeholder-count="5">
+            <button type="button" aria-pressed="{{ w.pressed }}" onClick="{{ w.pick }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid {{ w.bd }};background:{{ w.bg }};color:{{ w.fg }};font-weight:600;font-size:14px;cursor:pointer">{{ w.label }}</button>
+          </sc-for>
+        </div>
+        <div role="group" aria-labelledby="tm-trav" style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span id="tm-trav" style="font-weight:700">Travelers</span>
+          <span style="display:flex;align-items:center;border:1.5px solid #7D8891;border-radius:8px;min-height:48px">
+            <button type="button" onClick="{{ decT }}" aria-label="Fewer travelers" style="width:48px;height:46px;border:0;background:transparent;font-size:22px;color:#13202A;cursor:pointer">−</button>
+            <output aria-live="polite" style="min-width:36px;text-align:center;font-size:18px;font-weight:700">{{ travelers }}</output>
+            <button type="button" onClick="{{ incT }}" aria-label="More travelers" style="width:48px;height:46px;border:0;background:transparent;font-size:22px;color:#13202A;cursor:pointer">+</button>
+          </span>
+        </div>
+        <label style="margin-top:18px;display:flex;flex-direction:column;gap:6px;font-weight:700">Your name
+          <input type="text" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" style="min-height:50px;padding:0 14px;border:1.5px solid #7D8891;border-radius:8px;font-size:17px;font-weight:400;color:#13202A">
+        </label>
+        <label style="margin-top:14px;display:flex;flex-direction:column;gap:6px;font-weight:700">Email
+          <input type="email" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" aria-invalid="{{ emailBad }}" aria-describedby="tm-err" style="min-height:50px;padding:0 14px;border:1.5px solid {{ emailBd }};border-radius:8px;font-size:17px;font-weight:400;color:#13202A">
+        </label>
+        <label style="margin-top:14px;display:flex;flex-direction:column;gap:6px;font-weight:700">Anything else we should know?
+          <textarea rows="3" value="{{ note }}" onChange="{{ setNote }}" style="padding:12px 14px;border:1.5px solid #7D8891;border-radius:8px;font-size:17px;font-weight:400;color:#13202A;resize:vertical"></textarea>
+        </label>
+        <p id="tm-err" role="alert" style="margin:10px 0 0;color:#A4321A;font-weight:700">{{ formErr }}</p>
+        <div style="margin:16px 0 28px;display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" onClick="{{ backToPlan }}" style="min-height:52px;padding:0 18px;border:1.5px solid #13202A;border-radius:8px;background:#fff;color:#13202A;font-weight:600;cursor:pointer" style-hover="background:#F1EBE0">Back to plan</button>
+          <button type="button" onClick="{{ send }}" style="flex:1;min-height:52px;padding:0 18px;border:0;border-radius:8px;background:#B4441A;color:#fff;font-weight:700;cursor:pointer" style-hover="background:#973713">Send to our Kathmandu office</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSent }}">
+        <span aria-hidden="true" style="display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#E3EFE8;color:#245A40"><svg width="28" height="28" viewBox="0 0 18 18"><path d="M3.5 9.5 7.5 13.5 14.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        <h2 id="tm-sent-title" tabIndex="-1" role="status" style="margin:16px 0 10px;font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;line-height:1.05;outline:none">{{ sentTitle }}</h2>
+        <p style="margin:0 0 14px;color:#3E4952">Our Kathmandu office will email <strong style="color:#13202A">{{ email }}</strong> with your day-by-day itinerary and a personal quote.</p>
+        <p style="margin:0 0 20px;padding:12px 14px;border-radius:10px;background:#F6F2EA;font-size:14px">{{ summary }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px">
+          <a href="https://wa.me/9779851087925" style="display:inline-flex;align-items:center;min-height:50px;padding:0 18px;border-radius:8px;background:#13202A;color:#fff;font-weight:600;text-decoration:none" style-hover="background:#0B141B;color:#fff">Chat on WhatsApp</a>
+          <button type="button" onClick="{{ backToPlan }}" style="min-height:50px;padding:0 18px;border:1.5px solid #13202A;border-radius:8px;background:#fff;color:#13202A;font-weight:600;cursor:pointer">Edit my plan</button>
+        </div>
+      </sc-if>
+    </sc-if>
+  </aside>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ML_JS = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js';
+const DEM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const NEPAL = [[88.109,27.87],[88.149,27.843],[88.156,27.799],[88.149,27.749],[88.105,27.643],[88.069,27.567],[88.023,27.409],[87.983,27.134],[87.994,27.086],[88.113,26.928],[88.156,26.808],[88.163,26.725],[88.113,26.586],[88.055,26.43],[88.026,26.395],[87.994,26.383],[87.85,26.436],[87.749,26.43],[87.634,26.398],[87.511,26.405],[87.414,26.423],[87.288,26.36],[87.166,26.395],[87.09,26.433],[87.036,26.542],[87.015,26.556],[86.763,26.442],[86.701,26.435],[86.543,26.496],[86.413,26.556],[86.367,26.574],[86.241,26.598],[86.129,26.612],[86.007,26.65],[85.855,26.6],[85.794,26.605],[85.737,26.64],[85.708,26.713],[85.701,26.782],[85.647,26.829],[85.567,26.839],[85.456,26.798],[85.294,26.74],[85.24,26.751],[85.193,26.766],[85.175,26.782],[85.15,26.846],[85.125,26.862],[85.089,26.864],[85.02,26.879],[84.937,26.926],[84.685,27.041],[84.653,27.091],[84.653,27.204],[84.642,27.251],[84.61,27.299],[84.48,27.348],[84.228,27.428],[84.091,27.492],[84.023,27.462],[83.897,27.435],[83.829,27.377],[83.746,27.396],[83.551,27.456],[83.447,27.466],[83.382,27.445],[83.368,27.41],[83.289,27.37],[83.213,27.402],[83.065,27.445],[82.932,27.468],[82.734,27.52],[82.713,27.596],[82.677,27.674],[82.63,27.686],[82.45,27.673],[82.288,27.756],[82.111,27.865],[82.036,27.9],[81.989,27.914],[81.946,27.9],[81.895,27.874],[81.852,27.867],[81.759,27.914],[81.636,27.98],[81.485,28.061],[81.312,28.176],[81.24,28.24],[81.208,28.289],[81.168,28.336],[81.017,28.41],[80.895,28.469],[80.751,28.541],[80.725,28.554],[80.671,28.596],[80.589,28.65],[80.517,28.666],[80.495,28.636],[80.481,28.605],[80.419,28.612],[80.326,28.667],[80.225,28.723],[80.149,28.777],[80.07,28.83],[80.052,28.87],[80.085,28.994],[80.131,29.101],[80.171,29.124],[80.232,29.195],[80.257,29.318],[80.254,29.424],[80.319,29.572],[80.401,29.73],[80.549,29.9],[80.614,29.955],[80.686,29.994],[80.819,30.119],[80.848,30.139],[80.909,30.172],[80.967,30.179],[81.01,30.164],[81.057,30.099],[81.111,30.037],[81.175,30.04],[81.255,30.093],[81.417,30.337],[81.643,30.388],[81.856,30.362],[82.043,30.327],[82.101,30.245],[82.137,30.158],[82.158,30.115],[82.219,30.065],[82.486,29.941],[82.641,29.83],[82.853,29.683],[83.015,29.619],[83.155,29.613],[83.235,29.554],[83.353,29.44],[83.458,29.306],[83.584,29.183],[83.67,29.188],[83.789,29.228],[83.937,29.28],[84.023,29.254],[84.102,29.219],[84.127,29.157],[84.174,29.037],[84.228,28.912],[84.311,28.869],[84.412,28.804],[84.466,28.752],[84.649,28.66],[84.678,28.622],[84.714,28.596],[84.761,28.579],[84.797,28.56],[84.855,28.554],[85.071,28.61],[85.125,28.603],[85.161,28.593],[85.161,28.572],[85.121,28.485],[85.089,28.372],[85.121,28.317],[85.211,28.292],[85.409,28.277],[85.679,28.277],[85.758,28.221],[85.841,28.136],[85.92,27.99],[85.953,27.928],[85.996,27.91],[86.064,27.935],[86.075,27.995],[86.079,28.084],[86.136,28.115],[86.176,28.091],[86.219,28.021],[86.327,27.959],[86.41,27.929],[86.485,27.94],[86.518,27.964],[86.554,28.086],[86.615,28.103],[86.691,28.094],[86.719,28.07],[86.752,28.021],[86.842,27.999],[86.935,27.968],[87.022,27.929],[87.141,27.839],[87.292,27.822],[87.465,27.824],[87.555,27.822],[87.623,27.815],[87.684,27.822],[87.861,27.886],[87.933,27.891],[88.023,27.883],[88.109,27.87]];
+const NEPAL_BOUNDS = [[80.05, 26.36], [88.16, 30.39]];
+
+const REGIONS = [
+  { id: 'everest', name: 'Everest & Khumbu', short: 'Everest', pin: [86.74, 27.72], shapes: [[[86.76, 27.86], [0.22, 0.22]]], cam: { center: [86.80, 27.80], zoom: 10.1, bearing: 18, pitch: 62 }, blurb: 'Sherpa villages, monasteries and the highest mountain on Earth.' },
+  { id: 'annapurna', name: 'Annapurna', short: 'Annapurna', pin: [83.80, 28.42], shapes: [[[83.92, 28.55], [0.42, 0.3]]], cam: { center: [83.93, 28.38], zoom: 9.1, bearing: 0, pitch: 60 }, blurb: 'Rhododendron forests, Poon Hill sunrises and the Thorong La.' },
+  { id: 'manaslu', name: 'Manaslu & Tsum', short: 'Manaslu', pin: [84.92, 28.34], shapes: [[[84.78, 28.47], [0.36, 0.3]]], cam: { center: [84.78, 28.32], zoom: 9.3, bearing: -8, pitch: 60 }, blurb: 'A quieter circuit around the eighth-highest peak, and the hidden Tsum valley.' },
+  { id: 'langtang', name: 'Langtang & Helambu', short: 'Langtang', pin: [85.50, 28.02], shapes: [[[85.45, 28.05], [0.24, 0.25]]], cam: { center: [85.45, 27.96], zoom: 9.6, bearing: 8, pitch: 60 }, blurb: 'Tamang villages and sacred lakes, a short drive from Kathmandu.' },
+  { id: 'mustang', name: 'Mustang', short: 'Mustang', pin: [83.92, 29.12], shapes: [[[83.90, 29.06], [0.18, 0.2]]], cam: { center: [83.86, 28.84], zoom: 9.4, bearing: 0, pitch: 58 }, blurb: 'The walled kingdom of Lo, in the rain shadow of the Himalaya.' },
+  { id: 'kanchenjunga', name: 'Kanchenjunga & Makalu', short: 'Kanchenjunga', pin: [87.75, 27.45], shapes: [[[87.88, 27.57], [0.34, 0.3]], [[87.16, 27.70], [0.14, 0.22]]], cam: { center: [87.6, 27.45], zoom: 8.9, bearing: 10, pitch: 58 }, blurb: 'Remote base camps in Nepal\u2019s wild east.' },
+  { id: 'dolpo', name: 'Dolpo', short: 'Dolpo', pin: [82.92, 29.0], shapes: [[[82.9, 29.06], [0.22, 0.2]]], cam: { center: [82.9, 28.93], zoom: 9.7, bearing: 0, pitch: 58 }, blurb: 'Turquoise Phoksundo Lake and Bon monasteries.' },
+  { id: 'farwest', name: 'Rara & the far west', short: 'Rara', pin: [82.13, 29.42], shapes: [[[82.13, 29.4], [0.22, 0.22]]], cam: { center: [82.13, 29.26], zoom: 9.7, bearing: 0, pitch: 56 }, blurb: 'Nepal\u2019s biggest lake and almost no other trekkers.' }
+];
+const REGION = Object.fromEntries(REGIONS.map((r) => [r.id, r]));
+
+const PEAKS = [
+  ['Everest', 86.9250, 27.9881, '8,849 m', 0], ['Kanchenjunga', 88.1475, 27.7025, '8,586 m', 0], ['Annapurna I', 83.8203, 28.5961, '8,091 m', 0],
+  ['Manaslu', 84.5597, 28.5497, '8,163 m', 0], ['Dhaulagiri', 83.4933, 28.6967, '8,167 m', 0], ['Makalu', 87.0889, 27.8897, '8,485 m', 8],
+  ['Cho Oyu', 86.6608, 28.0942, '8,188 m', 8], ['Lhotse', 86.9333, 27.9617, '8,516 m', 11], ['Ama Dablam', 86.8614, 27.8617, '6,812 m', 9.5],
+  ['Machhapuchhre', 83.9497, 28.4950, '6,993 m', 8.5], ['Langtang Lirung', 85.5192, 28.2558, '7,234 m', 8.5], ['Pumori', 86.8281, 28.0150, '7,161 m', 11]
+];
+const CITIES = [['Kathmandu', 85.3240, 27.7172], ['Pokhara', 83.9856, 28.2096]];
+
+const NODES = {
+  lukla: [86.7299, 27.6866], phakding: [86.7130, 27.7398], namche: [86.7139, 27.8047], thame: [86.6500, 27.8280], tengboche: [86.7646, 27.8362],
+  pangboche: [86.7930, 27.8571], dingboche: [86.8311, 27.8925], chhukung: [86.8714, 27.9046], pheriche: [86.8193, 27.8952], lobuche: [86.8102, 27.9483],
+  gorakshep: [86.8289, 27.9805], ebc: [86.8534, 28.0024], kp: [86.8285, 27.9957], dzongla: [86.7798, 27.9427], chola: [86.7517, 27.9617],
+  dragnag: [86.7144, 27.9600], gokyo: [86.6948, 27.9529], gokyori: [86.6830, 27.9615], machhermo: [86.7022, 27.9003], dole: [86.7081, 27.8708]
+};
+const SLEEP_KEY = { 'Phakding': 'phakding', 'Namche Bazaar': 'namche', 'Thame': 'thame', 'Tengboche': 'tengboche', 'Dingboche': 'dingboche', 'Chhukung': 'chhukung', 'Lobuche': 'lobuche', 'Gorak Shep': 'gorakshep', 'Dzongla': 'dzongla', 'Dragnag': 'dragnag', 'Gokyo': 'gokyo', 'Machhermo': 'machhermo', 'Pheriche': 'pheriche', 'Lukla': 'lukla' };
+const VIAS = { 'tengboche>dingboche': ['pangboche'], 'pheriche>namche': ['pangboche', 'tengboche'], 'kp>pheriche': ['gorakshep', 'lobuche'], 'gorakshep>pheriche': ['lobuche'], 'kp>dzongla': ['gorakshep', 'lobuche'], 'gorakshep>dzongla': ['lobuche'], 'namche>lukla': ['phakding'], 'machhermo>namche': ['dole'], 'lobuche>ebc': ['gorakshep'], 'dole>namche': [] };
+const SIDE = [
+  ['up', ['lukla', 'phakding', 'namche', 'tengboche', 'pangboche', 'dingboche', 'lobuche', 'gorakshep', 'ebc']],
+  ['kp', ['gorakshep', 'kp']], ['ret', ['lobuche', 'pheriche', 'pangboche']], ['thame', ['namche', 'thame']], ['chhukung', ['dingboche', 'chhukung']],
+  ['gokyo', ['lobuche', 'dzongla', 'chola', 'dragnag', 'gokyo', 'gokyori']], ['gokyoDown', ['gokyo', 'machhermo', 'dole', 'namche']]
+];
+const STOP_NAMES = { lukla: ['Lukla', 2860], phakding: ['Phakding', 2610], namche: ['Namche Bazaar', 3440], thame: ['Thame', 3800], tengboche: ['Tengboche', 3860], dingboche: ['Dingboche', 4410], chhukung: ['Chhukung', 4730], pheriche: ['Pheriche', 4240], lobuche: ['Lobuche', 4940], gorakshep: ['Gorak Shep', 5164], ebc: ['Base Camp', 5364], kp: ['Kala Patthar', 5545], dzongla: ['Dzongla', 4830], chola: ['Cho La', 5420], gokyo: ['Gokyo', 4790], gokyori: ['Gokyo Ri', 5357], machhermo: ['Machhermo', 4470] };
+
+const STOP_ORDER = ['ebc', 'kp', 'namche', 'lukla', 'gokyo', 'gokyori', 'chola', 'tengboche', 'dingboche', 'chhukung', 'thame', 'lobuche', 'gorakshep', 'pheriche', 'dzongla', 'machhermo', 'phakding'];
+const EV_TOGGLES = [
+  { id: 'kp', sum: 'Kala Patthar', group: 'Side trips', label: 'Kala Patthar sunrise', detail: 'The classic Everest viewpoint, 5,545 m', node: 'kp', pin: 'Kala Patthar', anchor: 'right', offset: [-12, 0] },
+  { id: 'gokyo', sum: 'Gokyo Lakes via the Cho La', group: 'Side trips', label: 'Gokyo Lakes via the Cho La', detail: 'Turquoise lakes, Gokyo Ri and a 5,420 m pass', node: 'chola', pin: 'Gokyo & Cho La', anchor: 'bottom', offset: [0, -12] },
+  { id: 'chhukung', sum: 'Chhukung Ri', group: 'Side trips', label: 'Chhukung Ri', detail: 'A quiet valley under Island Peak, 5,550 m', node: 'chhukung', pin: 'Chhukung Ri', anchor: 'bottom', offset: [0, -12] },
+  { id: 'thame', sum: 'Thame', group: 'Side trips', label: 'Thame village', detail: 'Old Sherpa village and monastery, 3,800 m', node: 'thame', pin: 'Thame', anchor: 'bottom', offset: [0, -12] },
+  { id: 'restNamche', sum: 'a rest day in Namche', group: 'Rest days', label: 'Rest day in Namche', detail: 'Acclimatize with a hike to Khumjung', node: 'namche', pin: 'Rest day', anchor: 'right', offset: [-12, 0] },
+  { id: 'restDingboche', sum: 'a rest day in Dingboche', group: 'Rest days', label: 'Rest day in Dingboche', detail: 'Acclimatize with a hike up Nangkartshang', node: 'dingboche', pin: 'Rest day', anchor: 'top', offset: [0, 12] },
+  { id: 'heli', sum: 'a helicopter flight back', group: 'Extras', label: 'Fly back by helicopter', detail: 'Skip the walk down, weather permitting', node: null },
+  { id: 'spare', sum: 'a spare day for flights', group: 'Extras', label: 'Spare day for Lukla flights', detail: 'Mountain flights are often delayed by weather', node: null },
+  { id: 'heritage', sum: 'a Kathmandu heritage day', group: 'Extras', label: 'Kathmandu heritage day', detail: 'Durbar Square, Boudhanath and Pashupatinath', node: null }
+];
+const FX_TOGGLES = [
+  { id: 'spare', sum: 'a spare day', group: 'Extras', label: 'Spare day in Kathmandu', detail: 'A buffer for flight or road delays', node: null },
+  { id: 'heritage', sum: 'a Kathmandu heritage day', group: 'Extras', label: 'Kathmandu heritage day', detail: 'Durbar Square, Boudhanath and Pashupatinath', node: null }
+];
+const EV_DEFAULT = { kp: true, gokyo: false, chhukung: false, thame: false, restNamche: true, restDingboche: true, heli: false, spare: true, heritage: false };
+
+// days: [title, sleep, sleepAlt, highestAlt, lon, lat, via?]
+const TREKS = [
+  { id: 'ebc', region: 'everest', name: 'Everest Base Camp & Kala Patthar', short: 'Everest Base Camp', builder: true, preset: {}, difficulty: 'Challenging', seasons: ['spring', 'autumn'], tags: ['most'] },
+  { id: 'ebc-gokyo', region: 'everest', name: 'Base Camp & Gokyo via the Cho La', short: 'Base Camp & Gokyo', chipAt: NODES.gokyo, builder: true, preset: { gokyo: true }, difficulty: 'Strenuous', seasons: ['spring', 'autumn'], tags: [] },
+  { id: 'everest-view', region: 'everest', name: 'Everest View & Tengboche', short: 'Everest View', difficulty: 'Easy', seasons: ['spring', 'autumn', 'winter'], tags: ['first'], spare: true, days: [
+    ['Fly to Lukla, walk to Phakding', 'Phakding', 2610, 2860, 86.7130, 27.7398, [86.7299, 27.6866]], ['Up to Namche Bazaar', 'Namche Bazaar', 3440, 3440, 86.7139, 27.8047],
+    ['Rest day: Khumjung and the Everest View Hotel', 'Namche Bazaar', 3440, 3880, 86.7139, 27.8047, [86.7205, 27.8155]], ['To Tengboche monastery', 'Tengboche', 3860, 3860, 86.7646, 27.8362],
+    ['Back down to Namche Bazaar', 'Namche Bazaar', 3440, 3860, 86.7139, 27.8047], ['Down to Lukla', 'Lukla', 2860, 3440, 86.7299, 27.6866, [86.7130, 27.7398]], ['Fly to Kathmandu', 'Kathmandu', 1400, 2860, null, null]] },
+  { id: 'abc', region: 'annapurna', name: 'Annapurna Base Camp', short: 'Annapurna Base Camp', difficulty: 'Moderate', seasons: ['spring', 'autumn'], tags: ['most', 'first'], days: [
+    ['Fly or drive to Pokhara', 'Pokhara', 820, 820, null, null], ['Drive to Nayapul, trek to Ghandruk', 'Ghandruk', 1940, 1940, 83.8078, 28.3747], ['Trek to Chhomrong', 'Chhomrong', 2170, 2340, 83.8167, 28.4167],
+    ['Trek to Bamboo', 'Bamboo', 2310, 2310, 83.8292, 28.4600], ['Trek to Deurali', 'Deurali', 3230, 3230, 83.8600, 28.4900], ['Up to Annapurna Base Camp', 'Annapurna Base Camp', 4130, 4130, 83.8781, 28.5308],
+    ['Sunrise at base camp, down to Bamboo', 'Bamboo', 2310, 4130, 83.8292, 28.4600], ['Down to the Jhinu hot springs', 'Jhinu', 1780, 2310, 83.8150, 28.3990], ['Trek out, drive to Pokhara', 'Pokhara', 820, 1780, null, null],
+    ['Back to Kathmandu', 'Kathmandu', 1400, 1400, null, null]] },
+  { id: 'poon-hill', region: 'annapurna', name: 'Ghorepani & Poon Hill', short: 'Poon Hill', difficulty: 'Easy', seasons: ['spring', 'autumn', 'winter'], tags: ['first'], days: [
+    ['Fly or drive to Pokhara', 'Pokhara', 820, 820, null, null], ['Drive to Nayapul, trek to Tikhedhunga', 'Tikhedhunga', 1540, 1540, 83.7930, 28.3330], ['Trek to Ghorepani', 'Ghorepani', 2860, 2860, 83.7003, 28.4003],
+    ['Poon Hill (3,210 m) at sunrise, trek to Tadapani', 'Tadapani', 2630, 3210, 83.7756, 28.3948, [83.6889, 28.4000]], ['Trek to Ghandruk', 'Ghandruk', 1940, 2630, 83.8078, 28.3747], ['Trek out, drive to Pokhara', 'Pokhara', 820, 1940, null, null],
+    ['Back to Kathmandu', 'Kathmandu', 1400, 1400, null, null]] },
+  { id: 'annapurna-circuit', region: 'annapurna', name: 'Annapurna Circuit via the Thorong La', short: 'Annapurna Circuit', difficulty: 'Challenging', seasons: ['spring', 'autumn'], tags: ['most'], days: [
+    ['Drive to Besisahar and on to Chamje', 'Chamje', 1430, 1430, 84.3880, 28.4400], ['Trek to Dharapani', 'Dharapani', 1860, 1860, 84.3667, 28.5333], ['Trek to Chame', 'Chame', 2670, 2670, 84.2397, 28.5544],
+    ['Trek to Pisang', 'Pisang', 3200, 3200, 84.1450, 28.6110], ['Trek to Manang', 'Manang', 3540, 3540, 84.0167, 28.6667], ['Rest day: Gangapurna lake', 'Manang', 3540, 3800, 84.0167, 28.6667],
+    ['Trek to Yak Kharka', 'Yak Kharka', 4050, 4050, 83.9850, 28.7150], ['Trek to Thorong Phedi', 'Thorong Phedi', 4450, 4450, 83.9700, 28.7697],
+    ['Over the Thorong La (5,416 m) to Muktinath', 'Muktinath', 3800, 5416, 83.8722, 28.8167, [83.9389, 28.7944]], ['Down the Kali Gandaki to Jomsom', 'Jomsom', 2720, 3800, 83.7333, 28.7833],
+    ['Fly to Pokhara', 'Pokhara', 820, 2720, null, null], ['Back to Kathmandu', 'Kathmandu', 1400, 1400, null, null]] },
+  { id: 'manaslu', region: 'manaslu', name: 'Manaslu Circuit', short: 'Manaslu Circuit', difficulty: 'Challenging', seasons: ['spring', 'autumn'], tags: ['offbeat'], days: [
+    ['Drive to Machha Khola', 'Machha Khola', 930, 930, 84.8833, 28.2333], ['Trek to Jagat', 'Jagat', 1340, 1340, 84.9000, 28.3500], ['Trek to Deng', 'Deng', 1860, 1860, 84.9000, 28.4167],
+    ['Trek to Namrung', 'Namrung', 2630, 2630, 84.8000, 28.5167], ['Trek to Samagaon', 'Samagaon', 3530, 3530, 84.6333, 28.5833], ['Rest day: base camp viewpoint', 'Samagaon', 3530, 4400, 84.6333, 28.5833],
+    ['Trek to Samdo', 'Samdo', 3875, 3875, 84.6000, 28.6333], ['Trek to Dharamsala', 'Dharamsala', 4460, 4460, 84.5667, 28.6667],
+    ['Over the Larkya La (5,106 m) to Bimthang', 'Bimthang', 3720, 5106, 84.4500, 28.6333, [84.5106, 28.6744]], ['Trek to Tilije', 'Tilije', 2300, 3720, 84.4000, 28.5600],
+    ['Trek to Dharapani, drive to Kathmandu', 'Kathmandu', 1400, 2300, 84.3667, 28.5333]] },
+  { id: 'tsum', region: 'manaslu', name: 'Tsum Valley', short: 'Tsum Valley', difficulty: 'Moderate', seasons: ['spring', 'autumn'], tags: ['offbeat'], days: [
+    ['Drive to Machha Khola', 'Machha Khola', 930, 930, 84.8833, 28.2333], ['Trek to Jagat', 'Jagat', 1340, 1340, 84.9000, 28.3500], ['Into the Tsum valley to Lokpa', 'Lokpa', 2240, 2240, 84.8900, 28.4200],
+    ['Trek to Chumling', 'Chumling', 2386, 2386, 84.9600, 28.4500], ['Trek to Chhokangparo', 'Chhokangparo', 3031, 3031, 85.0300, 28.5000], ['Trek to Mu Gompa', 'Mu Gompa', 3700, 3700, 85.0800, 28.5500],
+    ['Down to Rachen Gompa', 'Rachen Gompa', 3240, 3700, 85.0500, 28.5200], ['Trek to Chumling', 'Chumling', 2386, 3240, 84.9600, 28.4500], ['Trek to Philim', 'Philim', 1570, 2386, 84.9000, 28.3800],
+    ['Trek to Machha Khola', 'Machha Khola', 930, 1570, 84.8833, 28.2333], ['Drive to Kathmandu', 'Kathmandu', 1400, 1400, null, null]] },
+  { id: 'langtang', region: 'langtang', name: 'Langtang Valley & Kyanjin Gompa', short: 'Langtang Valley', difficulty: 'Moderate', seasons: ['spring', 'autumn', 'winter'], tags: ['first'], days: [
+    ['Drive to Syabrubesi', 'Syabrubesi', 1460, 1460, 85.3433, 28.1600], ['Trek to Lama Hotel', 'Lama Hotel', 2470, 2470, 85.4300, 28.1700], ['Trek to Langtang village', 'Langtang', 3430, 3430, 85.5167, 28.2167],
+    ['Trek to Kyanjin Gompa', 'Kyanjin Gompa', 3870, 3870, 85.5633, 28.2117], ['Hike up Kyanjin Ri (4,773 m)', 'Kyanjin Gompa', 3870, 4773, 85.5633, 28.2117, [85.5700, 28.2250]],
+    ['Down to Lama Hotel', 'Lama Hotel', 2470, 3870, 85.4300, 28.1700], ['Down to Syabrubesi', 'Syabrubesi', 1460, 2470, 85.3433, 28.1600], ['Drive to Kathmandu', 'Kathmandu', 1400, 1400, null, null]] },
+  { id: 'gosainkunda', region: 'langtang', name: 'Langtang, Gosainkunda & Helambu', short: 'Gosainkunda', difficulty: 'Challenging', seasons: ['spring', 'autumn'], tags: [], days: [
+    ['Drive to Syabrubesi', 'Syabrubesi', 1460, 1460, 85.3433, 28.1600], ['Trek to Lama Hotel', 'Lama Hotel', 2470, 2470, 85.4300, 28.1700], ['Trek to Langtang village', 'Langtang', 3430, 3430, 85.5167, 28.2167],
+    ['Trek to Kyanjin Gompa', 'Kyanjin Gompa', 3870, 3870, 85.5633, 28.2117], ['Back down to Lama Hotel', 'Lama Hotel', 2470, 3870, 85.4300, 28.1700], ['Trek to Thulo Syabru', 'Thulo Syabru', 2210, 2470, 85.3800, 28.1500],
+    ['Trek to Sing Gompa', 'Sing Gompa', 3330, 3330, 85.3800, 28.1000], ['Trek to Gosainkunda lake', 'Gosainkunda', 4380, 4380, 85.4167, 28.0833],
+    ['Over the Lauribina La (4,610 m) to Ghopte', 'Ghopte', 3430, 4610, 85.4800, 28.0700, [85.4400, 28.0800]], ['Trek to Tharepati', 'Tharepati', 3490, 3490, 85.5000, 28.0200],
+    ['Trek to Chisapani', 'Chisapani', 2215, 3490, 85.4500, 27.8500], ['Walk to Sundarijal, drive to Kathmandu', 'Kathmandu', 1400, 2215, 85.4333, 27.7667]] },
+  { id: 'upper-mustang', region: 'mustang', name: 'Upper Mustang & Lo Manthang', short: 'Upper Mustang', difficulty: 'Moderate', seasons: ['spring', 'autumn', 'monsoon'], tags: ['festival', 'offbeat'], days: [
+    ['Fly to Pokhara', 'Pokhara', 820, 820, null, null], ['Fly to Jomsom, walk to Kagbeni', 'Kagbeni', 2810, 2810, 83.7833, 28.8389, [83.7333, 28.7833]], ['Trek to Chele', 'Chele', 3050, 3050, 83.8000, 28.9167],
+    ['Trek to Syangboche', 'Syangboche', 3800, 3850, 83.8300, 29.0000], ['Trek to Ghami', 'Ghami', 3520, 3800, 83.8800, 29.0500], ['Trek to Tsarang', 'Tsarang', 3560, 3800, 83.9500, 29.1000],
+    ['Trek to Lo Manthang', 'Lo Manthang', 3840, 3950, 83.9583, 29.1833], ['Explore Lo Manthang and the caves', 'Lo Manthang', 3840, 4000, 83.9583, 29.1833],
+    ['Back to Ghami via Ghar Gompa', 'Ghami', 3520, 4200, 83.8800, 29.0500], ['Trek to Samar', 'Samar', 3660, 3850, 83.8150, 28.9600], ['Trek to Kagbeni', 'Kagbeni', 2810, 3660, 83.7833, 28.8389],
+    ['Walk to Jomsom', 'Jomsom', 2720, 2810, 83.7333, 28.7833], ['Fly to Pokhara', 'Pokhara', 820, 2720, null, null], ['Back to Kathmandu', 'Kathmandu', 1400, 1400, null, null]] },
+  { id: 'kanchenjunga', region: 'kanchenjunga', name: 'Kanchenjunga North Base Camp', short: 'Kanchenjunga', difficulty: 'Strenuous', seasons: ['spring', 'autumn'], tags: ['offbeat'], days: [
+    ['Fly to Bhadrapur, drive to Ilam', 'Ilam', 1200, 1200, null, null], ['Drive to Taplejung', 'Taplejung', 1820, 1820, 87.6700, 27.3500], ['Trek to Chirwa', 'Chirwa', 1270, 1820, 87.7000, 27.4800],
+    ['Trek to Sekathum', 'Sekathum', 1660, 1660, 87.8000, 27.5500], ['Trek to Amjilosa', 'Amjilosa', 2510, 2510, 87.8500, 27.6000], ['Trek to Gyabla', 'Gyabla', 2730, 2730, 87.8900, 27.6300],
+    ['Trek to Ghunsa', 'Ghunsa', 3595, 3595, 87.9300, 27.6500], ['Rest day in Ghunsa', 'Ghunsa', 3595, 3900, 87.9300, 27.6500], ['Trek to Kambachen', 'Kambachen', 4100, 4100, 88.0000, 27.7000],
+    ['Trek to Lhonak', 'Lhonak', 4780, 4780, 88.0500, 27.7700], ['Day hike to Pang Pema base camp (5,143 m)', 'Lhonak', 4780, 5143, 88.0500, 27.7700, [88.1000, 27.7900]],
+    ['Down to Ghunsa', 'Ghunsa', 3595, 4780, 87.9300, 27.6500], ['Trek to Amjilosa', 'Amjilosa', 2510, 3595, 87.8500, 27.6000], ['Trek to Chirwa', 'Chirwa', 1270, 2510, 87.7000, 27.4800],
+    ['Trek to Taplejung', 'Taplejung', 1820, 1820, 87.6700, 27.3500], ['Drive and fly back to Kathmandu', 'Kathmandu', 1400, 1820, null, null]] },
+  { id: 'makalu', region: 'kanchenjunga', name: 'Makalu Base Camp', short: 'Makalu Base Camp', difficulty: 'Strenuous', seasons: ['spring', 'autumn'], tags: ['offbeat'], days: [
+    ['Fly to Tumlingtar, drive to Num', 'Num', 1560, 1560, 87.2500, 27.5500], ['Trek to Seduwa', 'Seduwa', 1500, 1560, 87.2300, 27.5900], ['Trek to Tashigaon', 'Tashigaon', 2100, 2100, 87.2000, 27.6300],
+    ['Trek to Khongma', 'Khongma', 3560, 3560, 87.1800, 27.6600], ['Rest day at Khongma', 'Khongma', 3560, 3900, 87.1800, 27.6600], ['Over the Shipton La to Dobato', 'Dobato', 3650, 4200, 87.1600, 27.7100],
+    ['Trek to Yangle Kharka', 'Yangle Kharka', 3600, 3650, 87.1400, 27.7600], ['Trek to Langmale', 'Langmale', 4410, 4410, 87.1200, 27.8200], ['Trek to Makalu Base Camp', 'Makalu Base Camp', 4870, 4870, 87.0700, 27.8500],
+    ['Explore base camp', 'Makalu Base Camp', 4870, 5250, 87.0700, 27.8500], ['Down to Yangle Kharka', 'Yangle Kharka', 3600, 4870, 87.1400, 27.7600], ['Over the Shipton La to Khongma', 'Khongma', 3560, 4200, 87.1800, 27.6600],
+    ['Down to Tashigaon', 'Tashigaon', 2100, 3560, 87.2000, 27.6300], ['Trek to Num', 'Num', 1560, 2100, 87.2500, 27.5500], ['Drive to Tumlingtar, fly to Kathmandu', 'Kathmandu', 1400, 1560, null, null]] },
+  { id: 'phoksundo', region: 'dolpo', name: 'Lower Dolpo & Phoksundo Lake', short: 'Phoksundo Lake', difficulty: 'Moderate', seasons: ['spring', 'autumn', 'monsoon'], tags: ['offbeat'], days: [
+    ['Fly to Nepalgunj', 'Nepalgunj', 150, 150, null, null], ['Fly to Juphal, walk to Dunai', 'Dunai', 2140, 2475, 82.9000, 28.9300, [82.8200, 28.9700]], ['Trek to Chhepka', 'Chhepka', 2838, 2838, 82.9300, 29.0500],
+    ['Trek to Amchi Hospital', 'Amchi Hospital', 3110, 3110, 82.9450, 29.1100], ['Trek to Phoksundo Lake', 'Ringmo', 3611, 3611, 82.9500, 29.1800], ['Explore the lake and Tshowa monastery', 'Ringmo', 3611, 3800, 82.9500, 29.1800],
+    ['Down to Chhepka', 'Chhepka', 2838, 3611, 82.9300, 29.0500], ['Trek to Juphal', 'Juphal', 2475, 2838, 82.8200, 28.9700], ['Fly to Nepalgunj and Kathmandu', 'Kathmandu', 1400, 2475, null, null]] },
+  { id: 'rara', region: 'farwest', name: 'Rara Lake', short: 'Rara Lake', difficulty: 'Moderate', seasons: ['spring', 'autumn'], tags: ['offbeat'], days: [
+    ['Fly to Nepalgunj', 'Nepalgunj', 150, 150, null, null], ['Fly to Jumla', 'Jumla', 2540, 2540, 82.1833, 29.2747], ['Trek to Chere Chaur', 'Chere Chaur', 3060, 3060, 82.1500, 29.3200],
+    ['Trek to Chalachaur', 'Chalachaur', 2980, 3200, 82.1200, 29.3800], ['Trek to the Sinja valley', 'Sinja', 2490, 3000, 82.1000, 29.4300], ['Trek to Rara Lake', 'Rara Lake', 2990, 3300, 82.0833, 29.5167],
+    ['Explore the lake and Murma Top', 'Rara Lake', 2990, 3700, 82.0833, 29.5167], ['Walk to Talcha, fly to Nepalgunj', 'Nepalgunj', 150, 2990, 82.1350, 29.5000], ['Fly to Kathmandu', 'Kathmandu', 1400, 1400, null, null]] }
+];
+const TREK = Object.fromEntries(TREKS.map((t) => [t.id, t]));
+
+const FILTERS = [
+  { id: 'diff', title: 'Difficulty', chips: [['Easy', 'Easy'], ['Moderate', 'Moderate'], ['Challenging', 'Challenging'], ['Strenuous', 'Strenuous']] },
+  { id: 'pop', title: 'Popular picks', chips: [['most', 'Most booked'], ['first', 'Great first trek'], ['offbeat', 'Off the beaten path'], ['festival', 'Festival trips']] },
+  { id: 'len', title: 'Trip length', chips: [['short', 'Under 10 days'], ['mid', '10 to 16 days'], ['long', '17+ days']] },
+  { id: 'season', title: 'Best season', chips: [['spring', 'Spring'], ['autumn', 'Autumn'], ['winter', 'Winter'], ['monsoon', 'Monsoon']] }
+];
+const DIFF_STYLE = { Easy: ['#E3EFE8', '#245A40'], Moderate: ['#EAE3D6', '#13202A'], Challenging: ['#FBEBD8', '#8A3A12'], Strenuous: ['#13202A', '#FFFFFF'] };
+const SEASON_NAMES = { spring: 'Spring', autumn: 'Autumn', winter: 'Winter', monsoon: 'Monsoon' };
+const SEND_SEASONS = [['spring', 'Spring · Mar–May'], ['autumn', 'Autumn · Sep–Nov'], ['winter', 'Winter · Dec–Feb'], ['monsoon', 'Monsoon · Jun–Aug'], ['flex', 'I’m flexible']];
+
+const fmt = (n) => n.toLocaleString('en-US') + ' m';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const rnd = (v) => Math.round(v * 10) / 10;
+const yAlt = (a) => 140 - (Math.min(Math.max(a, 1000), 6000) - 1000) / 5000 * 130;
+
+function buildEverest(o) {
+  const d = [];
+  const add = (title, sleep, alt, high, node) => d.push({ title, sleep, alt, high: Math.max(high || alt, alt), node, ll: node ? NODES[node] : null, sk: SLEEP_KEY[sleep] || null });
+  add('Arrive in Kathmandu, trip briefing', 'Kathmandu', 1400, 1400, null);
+  if (o.heritage) add('Kathmandu heritage day', 'Kathmandu', 1400, 1400, null);
+  add('Fly to Lukla, walk to Phakding', 'Phakding', 2610, 2860, 'phakding');
+  add('Up to Namche Bazaar', 'Namche Bazaar', 3440, 3440, 'namche');
+  if (o.restNamche) add('Rest day: hike to Khumjung and the Everest View Hotel', 'Namche Bazaar', 3440, 3880, 'namche');
+  if (o.thame) { add('West to Thame village and monastery', 'Thame', 3800, 3800, 'thame'); add('Back to Namche Bazaar', 'Namche Bazaar', 3440, 3800, 'namche'); }
+  add('To Tengboche monastery', 'Tengboche', 3860, 3860, 'tengboche');
+  add('Past Pangboche to Dingboche', 'Dingboche', 4410, 4410, 'dingboche');
+  if (o.restDingboche) add('Rest day: hike up Nangkartshang', 'Dingboche', 4410, 5083, 'dingboche');
+  if (o.chhukung) { add('Up the Imja valley to Chhukung', 'Chhukung', 4730, 4730, 'chhukung'); add('Climb Chhukung Ri, back to Dingboche', 'Dingboche', 4410, 5550, 'chhukung'); }
+  add('To Lobuche', 'Lobuche', 4940, 4940, 'lobuche');
+  add('Gorak Shep and Everest Base Camp', 'Gorak Shep', 5164, 5364, 'ebc');
+  if (o.gokyo) {
+    add(o.kp ? 'Kala Patthar at sunrise, then to Dzongla' : 'Across to Dzongla', 'Dzongla', 4830, o.kp ? 5545 : 5164, o.kp ? 'kp' : 'dzongla');
+    add('Over the Cho La pass to Dragnag', 'Dragnag', 4700, 5420, 'chola');
+    add('Along the glacier to the Gokyo lakes', 'Gokyo', 4790, 4790, 'gokyo');
+    if (o.heli) add('Gokyo Ri at sunrise, helicopter to Kathmandu', 'Kathmandu', 1400, 5357, 'gokyori');
+    else {
+      add('Gokyo Ri at sunrise, down to Machhermo', 'Machhermo', 4470, 5357, 'gokyori');
+      add('Down the valley to Namche Bazaar', 'Namche Bazaar', 3440, 4470, 'dole');
+      add('Back to Lukla', 'Lukla', 2860, 3440, 'lukla');
+      add('Fly to Kathmandu', 'Kathmandu', 1400, 2860, null);
+    }
+  } else if (o.heli) {
+    add(o.kp ? 'Kala Patthar at sunrise, helicopter to Kathmandu' : 'Helicopter from Gorak Shep to Kathmandu', 'Kathmandu', 1400, o.kp ? 5545 : 5164, o.kp ? 'kp' : 'gorakshep');
+  } else {
+    add(o.kp ? 'Kala Patthar at sunrise, down to Pheriche' : 'Down to Pheriche', 'Pheriche', 4240, o.kp ? 5545 : 5164, o.kp ? 'kp' : 'pheriche');
+    add('Down to Namche Bazaar', 'Namche Bazaar', 3440, 4240, 'namche');
+    add('Back to Lukla', 'Lukla', 2860, 3440, 'lukla');
+    add('Fly to Kathmandu', 'Kathmandu', 1400, 2860, null);
+  }
+  if (o.spare) add('Spare day in Kathmandu', 'Kathmandu', 1400, 1400, null);
+  add('Fly home', '', 1400, 1400, null);
+  return d;
+}
+
+function buildFixed(t, o) {
+  const d = [];
+  const add = (title, sleep, alt, high, ll, via) => d.push({ title, sleep, alt, high: Math.max(high || alt, alt), ll: ll || null, via: via || null });
+  add('Arrive in Kathmandu, trip briefing', 'Kathmandu', 1400, 1400, null);
+  if (o.heritage) add('Kathmandu heritage day', 'Kathmandu', 1400, 1400, null);
+  t.days.forEach((x) => add(x[0], x[1], x[2], x[3], x[4] != null ? [x[4], x[5]] : null, x[6] || null));
+  if (o.spare) add('Spare day in Kathmandu', 'Kathmandu', 1400, 1400, null);
+  add('Fly home', '', 1400, 1400, null);
+  return d;
+}
+
+function defaultOpts(t) { return t.builder ? { ...EV_DEFAULT, ...t.preset } : { spare: !!t.spare, heritage: false }; }
+function daysFor(t, o) { return t.builder ? buildEverest(o) : buildFixed(t, o); }
+
+function controlPoints(t, days) {
+  const pts = [];
+  const push = (ll) => { if (ll && (!pts.length || pts[pts.length - 1][0] !== ll[0] || pts[pts.length - 1][1] !== ll[1])) pts.push(ll); };
+  if (t.builder) {
+    const keys = ['lukla'];
+    const pk = (k) => { if (k && keys[keys.length - 1] !== k) { const v = VIAS[keys[keys.length - 1] + '>' + k] || []; v.forEach((x) => keys.push(x)); keys.push(k); } };
+    days.forEach((d) => { if (d.node && d.node !== d.sk) pk(d.node); if (d.sk) pk(d.sk); });
+    keys.forEach((k) => push(NODES[k]));
+  } else {
+    days.forEach((d) => { if (d.via) push(d.via); if (d.ll) push(d.ll); });
+  }
+  return pts;
+}
+
+function smoothLine(pts, seg) {
+  if (pts.length < 3) return pts.slice();
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    for (let s = 0; s < seg; s++) {
+      const t = s / seg, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map((k) => 0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3)));
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+const km = (a, b) => { const x = (b[0] - a[0]) * Math.cos((a[1] + b[1]) / 2 * Math.PI / 180) * 111.32, y = (b[1] - a[1]) * 110.57; return Math.sqrt(x * x + y * y); };
+const heading = (a, b) => Math.atan2((b[0] - a[0]) * Math.cos(a[1] * Math.PI / 180), b[1] - a[1]) * 180 / Math.PI;
+const lerpAngle = (a, b, t) => a + ((((b - a) % 360) + 540) % 360 - 180) * t;
+function ellipse(c, r, seed) {
+  const pts = [];
+  for (let i = 0; i <= 48; i++) {
+    const a = i / 48 * Math.PI * 2, w = 1 + 0.07 * Math.sin(3 * a + seed) + 0.04 * Math.sin(5 * a + seed * 2);
+    pts.push([+(c[0] + r[0] * w * Math.cos(a)).toFixed(4), +(c[1] + r[1] * w * Math.sin(a)).toFixed(4)]);
+  }
+  return pts;
+}
+function bounds(pts) {
+  let a = [180, 90], b = [-180, -90];
+  pts.forEach((p) => { a = [Math.min(a[0], p[0]), Math.min(a[1], p[1])]; b = [Math.max(b[0], p[0]), Math.max(b[1], p[1])]; });
+  return [a, b];
+}
+
+// Catalog: totals, highest and route lines from each trek's default plan
+TREKS.forEach((t) => {
+  const days = daysFor(t, defaultOpts(t));
+  t.total = days.length;
+  t.highest = Math.max.apply(null, days.map((d) => d.high));
+  t.line = smoothLine(controlPoints(t, days), 6);
+  let hi = days[0];
+  days.forEach((d) => { if (d.ll && (!hi.ll || d.high > hi.high)) hi = d; });
+  t.peakLL = t.chipAt || hi.ll || t.line[Math.floor(t.line.length / 2)];
+  t.len = t.total < 10 ? 'short' : t.total <= 16 ? 'mid' : 'long';
+});
+
+function matches(t, f) {
+  if (f.diff.length && f.diff.indexOf(t.difficulty) < 0) return false;
+  if (f.pop.length && !f.pop.some((p) => t.tags.indexOf(p) >= 0)) return false;
+  if (f.len.length && f.len.indexOf(t.len) < 0) return false;
+  if (f.season.length && !f.season.some((s) => t.seasons.indexOf(s) >= 0)) return false;
+  return true;
+}
+const anyF = (f) => f.diff.length + f.pop.length + f.len.length + f.season.length > 0;
+const FC = (features) => ({ type: 'FeatureCollection', features });
+const line = (coords, props) => ({ type: 'Feature', properties: props || {}, geometry: { type: 'LineString', coordinates: coords } });
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      level: 'nepal', region: null, trek: null,
+      filters: { diff: [], pop: [], len: [], season: [] },
+      opts: {}, focus: null, view: 'plan',
+      is3d: true, mapReady: false, mapFailed: false, demFailed: false,
+      flying: false, flyCaption: '',
+      season: 'autumn', travelers: 2, name: '', email: '', note: '', formErr: '', emailBad: false
+    };
+    this.mk = {};
+    this.camToken = 0;
+    this.demErr = 0;
+    this.mapRef = (el) => { this.mapEl = el; };
+    this.mapColRef = (el) => { this.mapColEl = el; };
+    this.panelRef = (el) => { this.panelEl = el; };
+    this.flyBarRef = (el) => { this.flyBarEl = el; };
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.flying) this.stopFly(); };
+  }
+
+  componentDidMount() {
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    window.addEventListener('keydown', this.onKey);
+    this.loadLib().then(() => this.initMap()).catch(() => this.setState({ mapFailed: true }));
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this.onKey);
+    this.stopFly(true);
+    if (this.dcT) clearTimeout(this.dcT);
+    if (this.map) { try { this.map.remove(); } catch (e) {} this.map = null; }
+  }
+
+  loadLib() {
+    if (window.maplibregl) return Promise.resolve();
+    if (!this.libP) {
+      this.libP = new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = ML_JS; s.async = true;
+        s.onload = () => (window.maplibregl ? res() : rej(new Error('no lib')));
+        s.onerror = () => rej(new Error('lib failed'));
+        document.head.appendChild(s);
+      });
+    }
+    return this.libP;
+  }
+
+  style() {
+    const ring = NEPAL.slice();
+    const world = [[-179.9, -85], [179.9, -85], [179.9, 85], [-179.9, 85], [-179.9, -85]];
+    return {
+      version: 8,
+      sources: {
+        'dem-terrain': { type: 'raster-dem', tiles: [DEM], encoding: 'terrarium', tileSize: 256, maxzoom: 13 },
+        'dem-shade': { type: 'raster-dem', tiles: [DEM], encoding: 'terrarium', tileSize: 256, maxzoom: 13 },
+        nepal: { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } } },
+        mask: { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [world, ring.slice().reverse()] } } },
+        regions: { type: 'geojson', promoteId: 'id', data: FC(REGIONS.map((r, i) => ({ type: 'Feature', properties: { id: r.id }, geometry: { type: 'MultiPolygon', coordinates: r.shapes.map((sh, j) => [ellipse(sh[0], sh[1], i * 1.7 + j)]) } }))) },
+        routes: { type: 'geojson', data: FC([]) },
+        trek: { type: 'geojson', data: FC([]) },
+        side: { type: 'geojson', data: FC([]) }
+      },
+      layers: [
+        { id: 'bg', type: 'background', paint: { 'background-color': '#E4DCCB' } },
+        { id: 'relief', type: 'color-relief', source: 'dem-shade', paint: { 'color-relief-opacity': 1, 'color-relief-color': ['interpolate', ['linear'], ['elevation'], 0, '#C7D1A6', 800, '#D6D5A9', 1800, '#E2D3A6', 2800, '#D6BC94', 3800, '#BDA186', 4800, '#A1A6AA', 5500, '#D9E2E7', 6500, '#FFFFFF'] } },
+        { id: 'shade', type: 'hillshade', source: 'dem-shade', paint: { 'hillshade-shadow-color': '#3B2F25', 'hillshade-highlight-color': '#FFFFFF', 'hillshade-accent-color': '#5C4A3A', 'hillshade-exaggeration': 0.55, 'hillshade-illumination-direction': 315 } },
+        { id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': '#F6F2EA', 'fill-opacity': 0.6 } },
+        { id: 'nepal-line', type: 'line', source: 'nepal', layout: { 'line-join': 'round' }, paint: { 'line-color': '#13202A', 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.5, 10, 3] } },
+        { id: 'region-fill', type: 'fill', source: 'regions', paint: { 'fill-color': '#B4441A', 'fill-opacity': ['case', ['boolean', ['feature-state', 'hidden'], false], 0, ['boolean', ['feature-state', 'focus'], false], 0.05, ['boolean', ['feature-state', 'dim'], false], 0.04, ['boolean', ['feature-state', 'hover'], false], 0.34, 0.17] } },
+        { id: 'region-line', type: 'line', source: 'regions', paint: { 'line-width': 2, 'line-color': ['case', ['boolean', ['feature-state', 'dim'], false], '#7D8891', '#B4441A'], 'line-opacity': ['case', ['boolean', ['feature-state', 'hidden'], false], 0, 0.9] } },
+        { id: 'routes-casing', type: 'line', source: 'routes', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#FFFFFF', 'line-opacity': 0.9, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 4, 11, 8] } },
+        { id: 'routes', type: 'line', source: 'routes', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['case', ['==', ['get', 'match'], true], '#B4441A', '#6B7780'], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2, 11, 4.5] } },
+        { id: 'side-off', type: 'line', source: 'side', filter: ['==', ['get', 'on'], false], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#13202A', 'line-opacity': 0.8, 'line-width': 3, 'line-dasharray': [0.2, 2] } },
+        { id: 'side-casing', type: 'line', source: 'side', filter: ['==', ['get', 'on'], true], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#FFFFFF', 'line-width': 10 } },
+        { id: 'trek-casing', type: 'line', source: 'trek', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#FFFFFF', 'line-width': 10 } },
+        { id: 'side-on', type: 'line', source: 'side', filter: ['==', ['get', 'on'], true], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#B4441A', 'line-width': 5.5 } },
+        { id: 'trek-line', type: 'line', source: 'trek', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#B4441A', 'line-width': 5.5 } }
+      ]
+    };
+  }
+
+  initMap() {
+    const ml = window.maplibregl;
+    if (!this.mapEl || this.map) return;
+    let m;
+    try {
+      m = new ml.Map({ container: this.mapEl, style: this.style(), center: [84.1, 28.2], zoom: 5.4, pitch: 0, maxPitch: 78, attributionControl: false, fadeDuration: 250 });
+    } catch (e) { this.setState({ mapFailed: true }); return; }
+    this.map = m;
+    m.on('error', (e) => {
+      const id = e && (e.sourceId || (e.source && e.source.id));
+      if (!id || String(id).indexOf('dem') !== 0) return;
+      this.demErr += 1;
+      if (!this.demOk && this.demErr >= 3 && !this.state.demFailed) this.setState({ demFailed: true });
+    });
+    m.on('sourcedata', (e) => {
+      if (!e || !e.tile || !e.sourceId || String(e.sourceId).indexOf('dem') !== 0) return;
+      this.demOk = true;
+      if (this.state.demFailed) this.setState({ demFailed: false });
+    });
+    m.on('load', () => {
+      this.applyTerrain();
+      try { if (m.setSky) m.setSky({ 'sky-color': '#BFD5E1', 'horizon-color': '#F3EEE4', 'fog-color': '#F3EEE4', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.7, 'fog-ground-blend': 0.75, 'atmosphere-blend': 0.6 }); } catch (e) {}
+      this.addStaticMarkers();
+      let hovered = null;
+      m.on('mousemove', 'region-fill', (e) => {
+        if (this.state.level !== 'nepal' || !e.features || !e.features.length) return;
+        const id = e.features[0].id;
+        if (hovered !== id) { if (hovered) m.setFeatureState({ source: 'regions', id: hovered }, { hover: false }); hovered = id; m.setFeatureState({ source: 'regions', id }, { hover: true }); }
+        m.getCanvas().style.cursor = 'pointer';
+      });
+      m.on('mouseleave', 'region-fill', () => { if (hovered) m.setFeatureState({ source: 'regions', id: hovered }, { hover: false }); hovered = null; m.getCanvas().style.cursor = ''; });
+      m.on('click', 'region-fill', (e) => {
+        if (this.state.level !== 'nepal' || !e.features || !e.features.length) return;
+        if (m.queryRenderedFeatures && e.point && m.queryRenderedFeatures(e.point, { layers: ['routes-casing'] }).length) return;
+        this.enterRegion(e.features[0].id);
+      });
+      m.on('mouseenter', 'routes-casing', () => { m.getCanvas().style.cursor = 'pointer'; });
+      m.on('mouseleave', 'routes-casing', () => { m.getCanvas().style.cursor = ''; });
+      m.on('click', 'routes-casing', (e) => { if (e.features && e.features.length && this.state.level !== 'trek') this.enterTrek(e.features[0].properties.id); });
+      const userMove = () => { this.camToken += 1; this.orbiting = false; if (this.state.flying) this.stopFly(true); };
+      ['mousedown', 'touchstart', 'wheel'].forEach((ev) => m.on(ev, userMove));
+      m.on('movestart', (e) => { if (e && e.originalEvent) userMove(); });
+      m.on('zoom', () => this.updateZoomMarkers());
+      ['move', 'moveend', 'resize'].forEach((ev) => m.on(ev, () => this.scheduleDeclutter()));
+      this.setState({ mapReady: true }, () => { this.syncMap(); this.camNepal(true); });
+    });
+  }
+
+  applyTerrain() {
+    const m = this.map;
+    if (!m) return;
+    try { m.setTerrain(this.state.is3d ? { source: 'dem-terrain', exaggeration: 1.45 } : null); } catch (e) {}
+  }
+
+  el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  marker(group, ll, element, anchor, minZoom, offset, prio) {
+    const m = new window.maplibregl.Marker({ element, anchor: anchor || 'bottom', offset: offset || [0, 0], opacityWhenCovered: '0.15' }).setLngLat(ll).addTo(this.map);
+    m.minZoom = minZoom || 0;
+    m.prio = prio;
+    (this.mk[group] = this.mk[group] || []).push(m);
+    return m;
+  }
+  clear(group) { (this.mk[group] || []).forEach((m) => m.remove()); this.mk[group] = []; }
+
+  addStaticMarkers() {
+    PEAKS.forEach((p, i) => {
+      const e = this.el('div', 'mk-peak', '<span>' + p[0] + '</span><small>' + p[3] + '</small><svg width="16" height="11" viewBox="0 0 16 11" aria-hidden="true"><path d="M8 0 16 11H0z" fill="#13202A"/><path d="M8 0 11 4.2 8 3 5 4.2z" fill="#fff"/></svg>');
+      e.setAttribute('aria-hidden', 'true');
+      this.marker('peaks', [p[1], p[2]], e, 'bottom', p[4], [0, 0], i);
+    });
+    CITIES.forEach((c) => {
+      const e = this.el('div', 'mk-label city', '<i></i><span>' + c[0] + '</span>');
+      e.setAttribute('aria-hidden', 'true');
+      this.marker('cities', [c[1], c[2]], e, 'left', 0, [-5, 0]);
+    });
+    this.updateZoomMarkers();
+  }
+
+  updateZoomMarkers() {
+    if (!this.map) return;
+    const z = this.map.getZoom();
+    ['peaks', 'cities'].forEach((g) => (this.mk[g] || []).forEach((m) => m.getElement().classList.toggle('mk-off', z < m.minZoom)));
+  }
+
+  scheduleDeclutter() {
+    if (this.dcT) return;
+    this.dcT = setTimeout(() => { this.dcT = null; this.declutter(); }, 80);
+  }
+
+  // Hide lower-priority labels that collide with higher-priority ones (chips win over labels)
+  declutter() {
+    if (!this.map || !this.mapEl || !this.mapEl.getBoundingClientRect) return;
+    const box = this.mapEl.getBoundingClientRect();
+    const items = [];
+    [['pins', 0], ['regions', 100], ['treks', 200], ['stops', 300], ['cities', 400], ['peaks', 500]].forEach(([g, base]) => {
+      (this.mk[g] || []).forEach((mk, i) => {
+        const e = mk.getElement();
+        if (e.classList.contains('mk-off')) e.classList.remove('mk-hide');
+        else items.push({ e, p: base + (mk.prio != null ? mk.prio : i) });
+      });
+    });
+    items.sort((a, b) => a.p - b.p);
+    const kept = [];
+    items.forEach((it) => {
+      const r = it.e.getBoundingClientRect();
+      if (!r || !r.width) { it.e.classList.remove('mk-hide'); return; }
+      const inView = r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < box.bottom;
+      const hit = inView && kept.some((k) => r.left < k.right + 4 && r.right > k.left - 4 && r.top < k.bottom + 2 && r.bottom > k.top - 2);
+      it.e.classList.toggle('mk-hide', hit);
+      if (inView && !hit) kept.push(r);
+    });
+  }
+
+  chip(text, count, cls, onClick) {
+    const b = this.el('button', 'mk-chip ' + (cls || ''));
+    b.type = 'button'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
+    const n = this.el('span', 'n'); n.textContent = count; b.appendChild(n);
+    const t = this.el('span'); t.textContent = text; b.appendChild(t);
+    b.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
+    return b;
+  }
+
+  syncMap() {
+    const m = this.map;
+    if (!m || !this.state.mapReady) return;
+    const s = this.state;
+    const f = s.filters;
+    const af = anyF(f);
+    REGIONS.forEach((r) => {
+      const has = TREKS.some((t) => t.region === r.id && matches(t, f));
+      const st = { dim: s.level === 'nepal' && af && !has, hidden: s.level === 'trek' || (s.level === 'region' && r.id !== s.region), focus: s.level === 'region' && r.id === s.region };
+      if (s.level !== 'nepal') st.hover = false;
+      m.setFeatureState({ source: 'regions', id: r.id }, st);
+    });
+    const routeFeats = s.level === 'trek' ? [] : TREKS.filter((t) => s.level === 'nepal' || t.region === s.region).map((t) => line(t.line, { id: t.id, match: !af || matches(t, f) }));
+    m.getSource('routes').setData(FC(routeFeats));
+
+    this.clear('regions'); this.clear('treks'); this.clear('stops'); this.clear('pins');
+    const narrow = !!(this.mapEl && this.mapEl.clientWidth && this.mapEl.clientWidth < 700);
+    if (s.level === 'nepal') {
+      REGIONS.forEach((r, i) => {
+        const all = TREKS.filter((t) => t.region === r.id);
+        const hit = all.filter((t) => matches(t, f)).length;
+        const dim = af && !hit;
+        const c = this.chip(narrow ? r.short : r.name, af ? hit : all.length, dim ? 'dim' : '', () => this.enterRegion(r.id));
+        this.marker('regions', r.pin, c, 'center', 0, [0, 0], (dim ? 20 : 0) + i);
+      });
+    }
+    if (s.level === 'region') {
+      TREKS.filter((t) => t.region === s.region).forEach((t, i) => {
+        const dim = af && !matches(t, f);
+        const c = this.chip(t.short, t.total + 'd', 'small ' + (dim ? 'dim' : ''), () => this.enterTrek(t.id));
+        this.marker('treks', t.peakLL, c, 'bottom', 0, [0, -6], (dim ? 20 : 0) + i);
+      });
+    }
+    if (s.level === 'trek') {
+      const t = TREK[s.trek];
+      const days = daysFor(t, s.opts);
+      if (t.builder) {
+        const o = s.opts;
+        const on = { up: true, kp: !!o.kp, ret: !o.gokyo && !o.heli, thame: !!o.thame, chhukung: !!o.chhukung, gokyo: !!o.gokyo, gokyoDown: !!o.gokyo && !o.heli };
+        m.getSource('side').setData(FC(SIDE.map(([id, keys]) => line(smoothLine(keys.map((k) => NODES[k]), 6), { id, on: on[id] }))));
+        m.getSource('trek').setData(FC([]));
+        const seen = {};
+        days.forEach((d) => [d.node, d.sk].forEach((k) => { if (k && STOP_NAMES[k]) seen[k] = 1; }));
+        STOP_ORDER.filter((k) => seen[k]).forEach((k, i) => {
+          const nm = STOP_NAMES[k];
+          const e = this.el('div', 'mk-label' + (k === 'chola' ? ' pass' : ''), '<i></i><span>' + nm[0] + '</span><small>' + nm[1].toLocaleString('en-US') + ' m</small>');
+          e.setAttribute('aria-hidden', 'true');
+          this.marker('stops', NODES[k], e, 'left', 0, [-6, 0], i);
+        });
+        EV_TOGGLES.filter((x) => x.node).forEach((x, i) => {
+          const c = this.chip(x.pin, o[x.id] ? '✓' : '+', 'small ' + (o[x.id] ? 'on' : ''), () => this.toggleOpt(x.id));
+          this.marker('pins', NODES[x.node], c, x.anchor || 'bottom', 0, x.offset || [0, -14], i);
+        });
+      } else {
+        m.getSource('side').setData(FC([]));
+        m.getSource('trek').setData(FC([line(smoothLine(controlPoints(t, days), 6))]));
+        const seen = {};
+        let n = 0;
+        const label = (ll, name, alt, cls) => {
+          const e = this.el('div', 'mk-label' + (cls ? ' ' + cls : ''), '<i></i><span></span><small></small>');
+          e.querySelector('span').textContent = name;
+          e.querySelector('small').textContent = alt;
+          e.setAttribute('aria-hidden', 'true');
+          this.marker('stops', ll, e, 'left', 0, [-6, 0], n++);
+        };
+        days.forEach((d) => {
+          const pm = d.via && d.title.match(/([A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)*(?: base camp)?) \(([\d,]+) m\)/);
+          if (pm) label(d.via, pm[1], pm[2] + ' m', 'pass');
+          if (!d.ll || seen[d.sleep]) return;
+          seen[d.sleep] = 1;
+          label(d.ll, d.sleep, d.alt.toLocaleString('en-US') + ' m');
+        });
+      }
+    } else {
+      m.getSource('side').setData(FC([]));
+      m.getSource('trek').setData(FC([]));
+    }
+    this.scheduleDeclutter();
+  }
+
+  fly(opts, done) {
+    const m = this.map;
+    if (!m) { if (done) done(); return; }
+    const o = { ...opts };
+    if (!this.state.is3d) o.pitch = 0;
+    this.orbiting = false;
+    const token = ++this.camToken;
+    if (this.reduce) { delete o.duration; m.jumpTo(o); return; }
+    m.flyTo({ curve: 1.42, essential: false, ...o });
+    if (done) m.once('moveend', () => { if (token === this.camToken) done(); });
+  }
+
+  orbit() {
+    const m = this.map;
+    if (!m || this.reduce || !this.state.is3d || this.state.flying) return;
+    this.orbiting = true;
+    m.easeTo({ bearing: m.getBearing() + 10, duration: 22000, easing: (t) => t, essential: false });
+  }
+
+  camNepal(first) {
+    const m = this.map;
+    if (!m) return;
+    let cam = null;
+    try { cam = m.cameraForBounds(NEPAL_BOUNDS, { padding: { top: 70, bottom: 40, left: 24, right: 24 }, bearing: -6 }); } catch (e) {}
+    if (!cam) cam = { center: [84.1, 28.4], zoom: 6 };
+    this.fly({ center: cam.center, zoom: cam.zoom - (this.state.is3d ? 0.1 : 0), pitch: 48, bearing: -6, duration: first ? 4200 : 3000 });
+  }
+
+  camRegion(id) {
+    const m = this.map;
+    const r = REGION[id];
+    if (!m || !r) return;
+    const pts = [];
+    TREKS.forEach((t) => { if (t.region === id) t.line.forEach((p) => pts.push(p)); });
+    let cam = null;
+    try { cam = m.cameraForBounds(bounds(pts), { padding: { top: 90, bottom: 60, left: 50, right: 50 }, bearing: r.cam.bearing }); } catch (e) {}
+    const o = cam ? { center: cam.center, zoom: Math.min(cam.zoom - 0.3, 11.2) } : { center: r.cam.center, zoom: r.cam.zoom };
+    this.fly({ ...o, bearing: r.cam.bearing, pitch: r.cam.pitch, duration: 3800 }, () => this.orbit());
+  }
+
+  camTrek(duration) {
+    const m = this.map;
+    const t = TREK[this.state.trek];
+    if (!m || !t) return;
+    const pts = controlPoints(t, daysFor(t, this.state.opts));
+    if (!pts.length) return;
+    const bearing = REGION[t.region].cam.bearing;
+    let cam = null;
+    try { cam = m.cameraForBounds(bounds(pts), { padding: { top: 90, bottom: 70, left: 60, right: 60 }, bearing }); } catch (e) {}
+    if (!cam) cam = { center: pts[0], zoom: 11 };
+    this.fly({ center: cam.center, zoom: Math.min(cam.zoom - 0.35, 12.2), pitch: 60, bearing, duration: duration || 3200 }, () => this.orbit());
+  }
+
+  afterNav(fromPanel, headingId) {
+    if (this.panelEl) this.panelEl.scrollTop = 0;
+    if (fromPanel) {
+      setTimeout(() => { const h = document.getElementById(headingId); if (h) h.focus({ preventScroll: true }); }, 0);
+      if (window.innerWidth < 1024 && this.mapColEl) this.mapColEl.scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  goNepal(fromPanel) {
+    this.stopFly(true);
+    this.setState({ level: 'nepal', region: null, trek: null, view: 'plan', focus: null }, () => { this.syncMap(); this.camNepal(); this.afterNav(fromPanel, 'tm-h-nepal'); });
+  }
+
+  enterRegion(id, fromPanel) {
+    if (!REGION[id]) return;
+    this.stopFly(true);
+    this.setState({ level: 'region', region: id, trek: null, view: 'plan', focus: null }, () => {
+      this.syncMap();
+      this.camRegion(id);
+      this.afterNav(fromPanel, 'tm-h-region');
+    });
+  }
+
+  enterTrek(id, fromPanel) {
+    const t = TREK[id];
+    if (!t) return;
+    this.stopFly(true);
+    this.setState({ level: 'trek', region: t.region, trek: id, opts: defaultOpts(t), view: 'plan', focus: null, formErr: '' }, () => {
+      this.syncMap(); this.camTrek(); this.afterNav(fromPanel, 'tm-h-trek');
+    });
+  }
+
+  toggleOpt(id) {
+    this.stopFly(true);
+    const refit = ['kp', 'gokyo', 'chhukung', 'thame'].indexOf(id) >= 0;
+    this.setState((st) => ({ opts: { ...st.opts, [id]: !st.opts[id] }, focus: null }), () => { this.syncMap(); if (refit) this.camTrek(1800); });
+  }
+
+  focusDay(i) {
+    const t = TREK[this.state.trek];
+    const focus = this.state.focus === i ? null : i;
+    this.stopFly(true);
+    this.setState({ focus }, () => {
+      if (focus === null || !this.map) return;
+      const d = daysFor(t, this.state.opts)[focus];
+      if (d && d.ll) this.fly({ center: d.ll, zoom: 12.6, pitch: 62, bearing: this.map.getBearing(), duration: 1800 });
+    });
+  }
+
+  toggle3d() {
+    const is3d = !this.state.is3d;
+    this.stopFly(true);
+    this.setState({ is3d }, () => {
+      this.applyTerrain();
+      if (this.map) this.map.easeTo({ pitch: is3d ? (this.state.level === 'nepal' ? 48 : 60) : 0, duration: this.reduce ? 0 : 900 });
+    });
+  }
+
+  flyToggle() { if (this.state.flying) this.stopFly(); else this.startFly(); }
+
+  startFly() {
+    const m = this.map;
+    const t = TREK[this.state.trek];
+    if (!m || !t) return;
+    const days = daysFor(t, this.state.opts);
+    const cps = controlPoints(t, days);
+    if (cps.length < 2) return;
+    const seg = 10;
+    const path = smoothLine(cps, seg);
+    const dist = [0];
+    for (let i = 1; i < path.length; i++) dist.push(dist[i - 1] + km(path[i - 1], path[i]));
+    const total = dist[dist.length - 1];
+    const marks = [];
+    let from = 0;
+    days.forEach((d, i) => {
+      const ll = d.ll;
+      if (!ll) return;
+      let best = from, bd = 1e9;
+      for (let j = from; j < cps.length; j++) { const dd = Math.abs(cps[j][0] - ll[0]) + Math.abs(cps[j][1] - ll[1]); if (dd < bd - 1e-9) { bd = dd; best = j; } }
+      from = best;
+      marks.push({ at: dist[Math.min(best * seg, path.length - 1)], text: 'Day ' + (i + 1) + ' · ' + (d.sleep || '') + ', ' + fmt(d.alt) });
+    });
+    if (this.reduce) { this.camTrek(); return; }
+    const duration = Math.max(18000, Math.min(42000, total * 300));
+    const at = (d) => {
+      let i = 1;
+      while (i < dist.length - 1 && dist[i] < d) i++;
+      const a = path[i - 1], b = path[i], span = (dist[i] - dist[i - 1]) || 1, k = Math.max(0, Math.min(1, (d - dist[i - 1]) / span));
+      return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+    };
+    this.orbiting = false;
+    this.camToken += 1;
+    const flyZ = 12.5;
+    const flyPitch = this.state.is3d ? 66 : 0;
+    const hikerEl = this.el('div', 'mk-hiker');
+    hikerEl.setAttribute('aria-hidden', 'true');
+    this.clear('hiker');
+    this.hiker = this.marker('hiker', path[0], hikerEl, 'center');
+    this.flyB = heading(path[0], at(Math.min(total, 2.5)));
+    this.setState({ flying: true, flyCaption: marks.length ? marks[0].text : t.name, focus: null }, () => {
+      m.flyTo({ center: path[0], zoom: flyZ, pitch: flyPitch, bearing: this.flyB, duration: 2600, essential: false });
+      m.once('moveend', () => {
+        if (!this.state.flying) return;
+        const t0 = performance.now();
+        let lastCap = -1;
+        const step = (now) => {
+          if (!this.state.flying || !this.map) return;
+          const p = Math.min(1, (now - t0) / duration);
+          const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          const d = e * total;
+          const pos = at(d);
+          const look = at(Math.min(total, d + 2.5));
+          if (km(pos, look) > 0.05) this.flyB = lerpAngle(this.flyB, heading(pos, look), 0.035);
+          m.jumpTo({ center: pos, bearing: this.flyB, zoom: flyZ, pitch: flyPitch });
+          if (this.hiker) this.hiker.setLngLat(pos);
+          if (this.flyBarEl) this.flyBarEl.style.width = (p * 100).toFixed(1) + '%';
+          let ci = 0;
+          for (let j = 0; j < marks.length; j++) if (marks[j].at <= d + 0.01) ci = j;
+          if (ci !== lastCap && marks[ci]) { lastCap = ci; this.setState({ flyCaption: marks[ci].text }); }
+          if (p < 1) this.raf = requestAnimationFrame(step);
+          else { this.stopFly(true); this.camTrek(); }
+        };
+        this.raf = requestAnimationFrame(step);
+      });
+    });
+  }
+
+  stopFly(silent) {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null;
+    this.clear('hiker');
+    this.hiker = null;
+    if (this.state.flying) this.setState({ flying: false });
+    if (!silent && this.map) this.map.stop();
+  }
+
+  renderVals() {
+    const s = this.state;
+    const f = s.filters;
+    const af = anyF(f);
+    const region = s.region ? REGION[s.region] : null;
+    const t = s.trek ? TREK[s.trek] : null;
+
+    const crumbs = [{ label: 'Nepal', go: () => this.goNepal(), current: s.level === 'nepal' ? 'page' : false }];
+    if (region) crumbs.push({ label: region.name, go: () => this.enterRegion(region.id), current: s.level === 'region' ? 'page' : false });
+    if (t) crumbs.push({ label: t.short, go: () => this.camTrek(), current: 'page' });
+    crumbs.forEach((c, i) => { c.sep = i ? 'inline' : 'none'; c.bg = c.current ? '#13202A' : '#FFFFFF'; c.fg = c.current ? '#FFFFFF' : '#13202A'; });
+
+    const card = (x) => {
+      const ds = DIFF_STYLE[x.difficulty];
+      return { name: x.name, difficulty: x.difficulty, dbg: ds[0], dfg: ds[1], meta: REGION[x.region].name + ' · ' + x.total + ' days · up to ' + fmt(x.highest), note: af && !matches(x, f) ? 'Doesn’t match your filters' : '', go: () => this.enterTrek(x.id, true) };
+    };
+    const matched = TREKS.filter((x) => matches(x, f));
+    const results = (af ? matched : TREKS.filter((x) => x.tags.indexOf('most') >= 0 || x.tags.indexOf('first') >= 0)).map(card);
+    const filterGroups = FILTERS.map((g) => ({
+      title: g.title,
+      chips: g.chips.map(([id, label]) => {
+        const on = f[g.id].indexOf(id) >= 0;
+        return { label, on, bg: on ? '#13202A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#13202A', bd: on ? '#13202A' : '#7D8891', toggle: () => this.setState((st) => { const cur = st.filters[g.id]; const next = cur.indexOf(id) >= 0 ? cur.filter((v) => v !== id) : cur.concat(id); return { filters: { ...st.filters, [g.id]: next } }; }, () => this.syncMap()) };
+      })
+    }));
+    const regionList = REGIONS.map((r) => {
+      const all = TREKS.filter((x) => x.region === r.id);
+      const hit = all.filter((x) => matches(x, f)).length;
+      return { name: r.name, blurb: r.blurb, count: af ? hit + ' of ' + plural(all.length, 'trek') : plural(all.length, 'trek'), bg: af && !hit ? '#F6F2EA' : '#FFFFFF', go: () => this.enterRegion(r.id, true) };
+    });
+
+    const vals = {
+      mapRef: this.mapRef, mapColRef: this.mapColRef, panelRef: this.panelRef, flyBarRef: this.flyBarRef,
+      crumbs, isNepal: s.level === 'nepal', isRegion: s.level === 'region', isTrek: s.level === 'trek',
+      is3d: s.is3d, dimBg: s.is3d ? '#13202A' : '#FFFFFF', dimFg: s.is3d ? '#FFFFFF' : '#13202A', toggle3d: () => this.toggle3d(),
+      flying: s.flying, flyCaption: s.flyCaption, flyToggle: () => this.flyToggle(),
+      flyLabel: s.flying ? 'Stop' : 'Fly the route', flyLabelLong: s.flying ? 'Stop the flight' : s.is3d ? 'Fly the route in 3D' : 'Fly along the route', flyIcon: s.flying ? '■' : '▶',
+      notice: !s.mapFailed && (!s.mapReady || s.demFailed),
+      noticeText: !s.mapReady ? 'Loading the 3D map…' : 'The 3D terrain couldn’t load here, so the map is shown flat.',
+      mapFailed: s.mapFailed,
+      filterGroups, anyFilter: af, clearFilters: () => this.setState({ filters: { diff: [], pop: [], len: [], season: [] } }, () => this.syncMap()),
+      matchText: af ? plural(matched.length, 'trek') + ' match' : 'Popular treks',
+      results, regionList,
+      regionName: region ? region.name : '', regionBlurb: region ? region.blurb : '',
+      regionTreks: region ? TREKS.filter((x) => x.region === region.id).map(card) : [],
+      goNepal: () => this.goNepal(true)
+    };
+    if (!t) return vals;
+
+    const o = s.opts;
+    const days = daysFor(t, o);
+    const total = days.length;
+    const highest = Math.max.apply(null, days.map((d) => d.high));
+    const focus = s.focus !== null && s.focus < total ? s.focus : null;
+    const fd = focus !== null ? days[focus] : null;
+    const toggles = t.builder ? EV_TOGGLES : FX_TOGGLES;
+    const effect = (id) => {
+      const diff = daysFor(t, { ...o, [id]: !o[id] }).length - total;
+      const sign = o[id] ? -diff : diff;
+      if (sign === 0) return 'same days';
+      return (sign > 0 ? '+' : '−') + plural(Math.abs(sign), 'day');
+    };
+    const groups = ['Side trips', 'Rest days', 'Extras'].map((title) => ({
+      title,
+      items: toggles.filter((x) => x.group === title).map((x) => {
+        const on = !!o[x.id];
+        return { label: x.label, detail: x.detail, effect: effect(x.id), pressed: on, mark: on ? '✓' : '', boxBg: on ? '#B4441A' : '#FFFFFF', bd: on ? '#B4441A' : '#D9D0C1', bg: on ? '#FBF3EC' : '#FFFFFF', toggle: () => this.toggleOpt(x.id) };
+      })
+    })).filter((g) => g.items.length);
+    const warnings = [];
+    if (t.builder && (!o.restNamche || !o.restDingboche)) warnings.push({ bg: '#FBEBD8', fg: '#8A3A12', text: 'Acclimatization days help your body adjust to the altitude. We strongly recommend keeping the rest days in Namche and Dingboche.' });
+    if (t.builder && o.gokyo) warnings.push({ bg: '#EAE3D6', fg: '#13202A', text: 'The Cho La is a glacier pass. Our guides check conditions on the day and can switch to the Pheriche route if needed.' });
+    if (t.builder && o.heli) warnings.push({ bg: '#EAE3D6', fg: '#13202A', text: 'Helicopter flights depend on the weather. Our office confirms availability with your quote.' });
+
+    const n1 = Math.max(1, total - 1);
+    const pts = days.map((d, i) => [rnd(i / n1 * 1000), rnd(yAlt(d.alt))]);
+    const altLine = 'M' + pts.map((p) => p.join(' ')).join(' L');
+    const picked = toggles.filter((x) => o[x.id]).map((x) => x.sum);
+    const seasonLabel = (SEND_SEASONS.find((x) => x[0] === s.season) || SEND_SEASONS[4])[1];
+    const first = s.name.trim().split(/\s+/)[0];
+
+    return {
+      ...vals,
+      trekName: t.name, trekDifficulty: t.difficulty, trekDbg: DIFF_STYLE[t.difficulty][0], trekDfg: DIFF_STYLE[t.difficulty][1],
+      trekChips: [{ t: plural(total, 'day') }, { t: 'up to ' + fmt(highest) }, { t: 'Best: ' + t.seasons.map((x) => SEASON_NAMES[x]).join(', ') }],
+      total, highestShort: highest.toLocaleString('en-US'), highNights: days.filter((d) => d.alt >= 4000).length,
+      toggleGroups: groups, warnings,
+      altLine, altArea: altLine + ' L1000 150 L0 150 Z', y4000: rnd(yAlt(4000)), y4000pct: rnd(yAlt(4000) / 1.5),
+      dots: days.map((d, i) => ({ x: rnd(i / n1 * 100), y: rnd(yAlt(d.high) / 1.5), c: i === focus ? '#B4441A' : '#13202A', s: i === focus ? 16 : 10 })),
+      focusLine: focus !== null ? 'M' + pts[focus][0] + ' 0 V150' : 'M0 0',
+      focusCaption: fd ? 'Day ' + (focus + 1) + ' · ' + (fd.sleep || 'Departure') + ', ' + fmt(fd.alt) : 'Tap a day to fly there',
+      days: days.map((d, i) => ({ n: i + 1, title: d.title, on: i === focus, bg: i === focus ? '#F8E9DF' : 'transparent', meta: d.sleep ? 'Sleep: ' + d.sleep + ', ' + fmt(d.alt) + (d.high > d.alt + 50 ? ' · up to ' + fmt(d.high) : '') : 'Transfer to the airport', focus: () => this.focusDay(i) })),
+      isPlan: s.view === 'plan', isSend: s.view === 'send', isSent: s.view === 'sent',
+      openSend: () => { this.stopFly(true); this.setState({ view: 'send', formErr: '' }, () => { if (this.panelEl) this.panelEl.scrollTop = 0; const h = document.getElementById('tm-send-title'); if (h) h.focus({ preventScroll: true }); }); },
+      backToPlan: () => this.setState({ view: 'plan' }),
+      seasons: SEND_SEASONS.map(([id, label]) => { const on = s.season === id; return { label, pressed: on, bg: on ? '#13202A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#13202A', bd: on ? '#13202A' : '#7D8891', pick: () => this.setState({ season: id }) }; }),
+      travelers: s.travelers,
+      decT: () => this.setState((st) => ({ travelers: Math.max(1, st.travelers - 1) })),
+      incT: () => this.setState((st) => ({ travelers: Math.min(16, st.travelers + 1) })),
+      name: s.name, email: s.email, note: s.note,
+      setName: (e) => this.setState({ name: e.target.value }),
+      setEmail: (e) => this.setState({ email: e.target.value, emailBad: false, formErr: '' }),
+      setNote: (e) => this.setState({ note: e.target.value }),
+      emailBad: s.emailBad, emailBd: s.emailBad ? '#A4321A' : '#7D8891', formErr: s.formErr,
+      summary: t.name + ', ' + plural(total, 'day') + ', highest point ' + fmt(highest) + (picked.length ? ', with ' + picked.join(', ') : '') + '. ' + seasonLabel + ', ' + plural(s.travelers, 'traveler') + '.',
+      send: () => {
+        if (!/^\S+@\S+\.\S+$/.test(this.state.email.trim())) { this.setState({ emailBad: true, formErr: 'Please add a valid email so we can send your itinerary and quote.' }); return; }
+        this.setState({ view: 'sent', formErr: '', emailBad: false }, () => { const h = document.getElementById('tm-sent-title'); if (h) h.focus({ preventScroll: true }); });
+      },
+      sentTitle: first ? 'Thank you, ' + first + '!' : 'Thank you!'
+    };
+  }
+}
+</script>
+</body>
+</html>

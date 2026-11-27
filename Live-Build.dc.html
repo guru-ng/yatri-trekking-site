@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live build: shape your Everest trek | Yatri Trekking</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F6F2EA;color:#13202A;font-family:Figtree,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+*{box-sizing:border-box}
+a{color:#B4441A}
+a:hover{color:#973713}
+:focus-visible{outline:3px solid #13202A;outline-offset:3px;border-radius:4px}
+button,input,textarea{font:inherit}
+input[type=checkbox]{accent-color:#B4441A}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.logo-img{display:block;width:178px;height:53px}
+.lb{max-width:1440px;margin:0 auto;padding:20px 24px 48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);gap:28px;align-items:start}
+.lb-panel{position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 24px 60px -36px rgba(19,32,42,.5);overflow:hidden}
+.lb-sheet-bar{display:none}
+.lb-body{flex:1;min-height:0;overflow-y:auto;padding:20px 22px 24px}
+.map-scroll{overflow-x:auto;border-radius:16px;scrollbar-width:thin}
+.map-inner{position:relative;aspect-ratio:1000/720;min-width:0}
+.only-narrow{display:none}
+.pin-label{white-space:nowrap}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.85}to{transform:scale(2.6);opacity:0}}
+@media (max-width:959px){
+  .lb{grid-template-columns:minmax(0,1fr);padding:16px 16px 120px}
+  .lb-panel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:50;height:84vh;max-height:none;border-radius:16px 16px 0 0;box-shadow:0 -20px 50px -20px rgba(19,32,42,.45);transform:translateY(calc(100% - 76px));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .lb-panel[data-open="true"]{transform:none}
+  .lb-panel[data-open="false"] .lb-body{visibility:hidden}
+  .lb-sheet-bar{display:flex}
+  .only-narrow{display:block}
+  .only-wide{display:none}
+  .map-inner{min-width:680px}
+}
+@media (max-width:640px){.logo-img{width:125px;height:37px}.pin-label{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+
+<a href="#main" style="position:absolute;left:-9999px;top:8px;z-index:100;background:#13202A;color:#fff;padding:12px 18px;border-radius:6px;font-weight:600;text-decoration:none" style-focus="left:16px">Skip to main content</a>
+
+<header style="background:#F6F2EA;border-bottom:1px solid rgba(19,32,42,.12)">
+  <div style="max-width:1440px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap">
+    <a href="Yatri Trekking Home.dc.html" aria-label="Yatri Trekking, home" style="display:block;flex:none"><img src="images/brand/logo.svg" alt="" class="logo-img"></img></a>
+    <nav aria-label="Live build" style="display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap">
+      <a href="Yatri Trekking Home.dc.html" style="color:#13202A;font-weight:600;text-decoration:underline;text-underline-offset:4px" style-hover="color:#B4441A">← Back to home</a>
+      <a href="https://wa.me/9779851087925" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:#13202A;color:#fff;font-weight:600;text-decoration:none" style-hover="background:#B4441A;color:#fff">Ask on WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="lb">
+  <div style="min-width:0">
+    <p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B4441A">Live build · Everest region</p>
+    <h1 style="margin:0 0 10px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1.04;text-wrap:balance">Shape your Everest trek on the map</h1>
+    <p style="margin:0 0 18px;max-width:62ch;color:#3E4952">Tap the markers to add side trips or rest days. Your day-by-day plan updates as you go, and our Kathmandu office prices it by hand.</p>
+
+    <div ref="{{ mapScrollRef }}" class="map-scroll">
+      <div class="map-inner">
+        <p class="sr-only">Illustrated map of the Everest region with your route. The same information is in the day-by-day plan.</p>
+        <svg viewBox="0 0 1000 720" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+          <rect width="1000" height="720" fill="#EFE7D8"></rect>
+          <g fill="none" stroke="#E2D6C1" stroke-width="2">
+            <path d="M0 610 C 200 570 300 650 500 610 S 800 530 1000 570"></path>
+            <path d="M0 480 C 180 440 320 510 520 465 S 820 410 1000 440"></path>
+            <path d="M0 330 C 150 300 330 360 520 320 S 820 270 1000 300"></path>
+            <path d="M0 200 C 200 170 350 230 540 190 S 830 130 1000 160"></path>
+          </g>
+          <path d="M760 140 C 800 150 790 200 760 230 C 740 250 735 280 715 300 C 700 285 712 250 728 225 C 745 195 735 165 760 140 Z" fill="#E6EEF1" stroke="#C8D7DE" stroke-width="2"></path>
+          <path d="M440 110 C 480 130 480 200 470 260 C 462 300 470 330 480 350 C 455 345 450 300 452 260 C 455 200 445 150 440 110 Z" fill="#E6EEF1" stroke="#C8D7DE" stroke-width="2"></path>
+          <g fill="none" stroke="#8FB3C4" stroke-width="3" stroke-linecap="round">
+            <path d="M480 350 C 470 380 480 420 500 450 C 530 490 560 500 565 540 C 570 580 590 600 588 640 C 586 670 600 700 605 720"></path>
+            <path d="M840 340 C 800 360 760 370 725 378 C 700 385 680 400 662 415 C 640 432 620 455 600 480 C 585 498 572 510 565 525"></path>
+            <path d="M715 300 C 700 320 688 335 680 352 C 672 372 668 392 662 412"></path>
+            <path d="M330 470 C 360 490 390 505 430 510 C 470 515 500 515 540 515"></path>
+          </g>
+          <g fill="#7FB0C8"><ellipse cx="447" cy="248" rx="13" ry="8"></ellipse><ellipse cx="458" cy="292" rx="9" ry="6"></ellipse><ellipse cx="440" cy="210" rx="8" ry="5"></ellipse></g>
+          <path d="M768 140 L830 60 L892 140 Z" fill="#7A8893"></path>
+          <path d="M830 60 L892 140 L839 140 Z" fill="#5F6E79"></path>
+          <path d="M830 60 L849 84 L838 80 L830 88 L822 80 L811 84 Z" fill="#FFFFFF"></path>
+          <text x="830" y="50" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" font-weight="700" fill="#3E4952" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Everest <tspan font-weight="400">8,849 m</tspan></text>
+          <path d="M855 200 L905 125 L955 200 Z" fill="#7A8893"></path>
+          <path d="M905 125 L955 200 L913 200 Z" fill="#5F6E79"></path>
+          <path d="M905 125 L920 147 L911 144 L905 151 L899 144 L890 147 Z" fill="#FFFFFF"></path>
+          <text x="905" y="115" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" font-weight="700" fill="#3E4952" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Lhotse <tspan font-weight="400">8,516 m</tspan></text>
+          <path d="M600 130 L640 70 L680 130 Z" fill="#7A8893"></path>
+          <path d="M640 70 L680 130 L646 130 Z" fill="#5F6E79"></path>
+          <path d="M640 70 L652 88 L645 85 L640 92 L635 85 L628 88 Z" fill="#FFFFFF"></path>
+          <text x="640" y="60" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" font-weight="700" fill="#3E4952" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Pumori <tspan font-weight="400">7,161 m</tspan></text>
+          <path d="M752 510 L790 430 L828 510 Z" fill="#7A8893"></path>
+          <path d="M790 430 L828 510 L796 510 Z" fill="#5F6E79"></path>
+          <path d="M790 430 L801 454 L794 450 L790 458 L786 450 L779 454 Z" fill="#FFFFFF"></path>
+          <text x="790" y="420" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" font-weight="700" fill="#3E4952" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Ama Dablam <tspan font-weight="400">6,812 m</tspan></text>
+          <path d="M860 350 L890 300 L920 350 Z" fill="#7A8893"></path>
+          <path d="M890 300 L920 350 L894 350 Z" fill="#5F6E79"></path>
+          <path d="M890 300 L899 315 L894 313 L890 319 L886 313 L881 315 Z" fill="#FFFFFF"></path>
+          <text x="890" y="290" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" font-weight="700" fill="#3E4952" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Island Peak <tspan font-weight="400">6,189 m</tspan></text>
+          <path d="M270 140 L330 60 L390 140 Z" fill="#7A8893"></path>
+          <path d="M330 60 L390 140 L339 140 Z" fill="#5F6E79"></path>
+          <path d="M330 60 L348 84 L337 80 L330 88 L323 80 L312 84 Z" fill="#FFFFFF"></path>
+          <text x="330" y="50" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" font-weight="700" fill="#3E4952" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Cho Oyu <tspan font-weight="400">8,188 m</tspan></text>
+          <path d="{{ pth.up.d }}" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="{{ pth.ret.d }}" fill="none" stroke="{{ pth.ret.c }}" stroke-width="{{ pth.ret.w }}" stroke-dasharray="{{ pth.ret.dash }}" stroke-linecap="round"></path>
+          <path d="{{ pth.thame.d }}" fill="none" stroke="{{ pth.thame.c }}" stroke-width="{{ pth.thame.w }}" stroke-dasharray="{{ pth.thame.dash }}" stroke-linecap="round"></path>
+          <path d="{{ pth.chhukung.d }}" fill="none" stroke="{{ pth.chhukung.c }}" stroke-width="{{ pth.chhukung.w }}" stroke-dasharray="{{ pth.chhukung.dash }}" stroke-linecap="round"></path>
+          <path d="{{ pth.gokyo.d }}" fill="none" stroke="{{ pth.gokyo.c }}" stroke-width="{{ pth.gokyo.w }}" stroke-dasharray="{{ pth.gokyo.dash }}" stroke-linecap="round"></path>
+          <path d="{{ pth.gokyoDown.d }}" fill="none" stroke="{{ pth.gokyoDown.c }}" stroke-width="{{ pth.gokyoDown.w }}" stroke-dasharray="{{ pth.gokyoDown.dash }}" stroke-linecap="round"></path>
+          <path d="{{ pth.kp.d }}" fill="none" stroke="{{ pth.kp.c }}" stroke-width="{{ pth.kp.w }}" stroke-dasharray="{{ pth.kp.dash }}" stroke-linecap="round"></path>
+          <path d="{{ pth.up.d }}" fill="none" stroke="#B4441A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <g opacity="{{ heliOpacity }}">
+            <path d="{{ heliPath }}" fill="none" stroke="#13202A" stroke-width="2.5" stroke-dasharray="10 8" stroke-linecap="round"></path>
+            <text x="40" y="706" font-family="Figtree, sans-serif" font-size="15" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Helicopter to Kathmandu</text>
+          </g>
+          <circle cx="560" cy="660" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="548" y="665" text-anchor="end" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Lukla <tspan font-weight="400" fill="#3E4952">2,860 m</tspan></text>
+          <circle cx="575" cy="600" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="587" y="605" text-anchor="start" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Phakding</text>
+          <circle cx="520" cy="500" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="520" y="528" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Namche Bazaar <tspan font-weight="400" fill="#3E4952">3,440 m</tspan></text>
+          <circle cx="390" cy="500" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="390" y="528" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Thame</text>
+          <circle cx="610" cy="430" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="622" y="435" text-anchor="start" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Tengboche</text>
+          <circle cx="660" cy="400" r="4" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <circle cx="720" cy="360" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="720" y="388" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Dingboche <tspan font-weight="400" fill="#3E4952">4,410 m</tspan></text>
+          <circle cx="820" cy="345" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="820" y="331" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Chhukung</text>
+          <circle cx="675" cy="345" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="663" y="350" text-anchor="end" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Pheriche</text>
+          <circle cx="690" cy="250" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="702" y="255" text-anchor="start" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Lobuche</text>
+          <circle cx="705" cy="185" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="693" y="203" text-anchor="end" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Gorak Shep</text>
+          <circle cx="765" cy="160" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="777" y="184" text-anchor="start" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Base Camp <tspan font-weight="400" fill="#3E4952">5,364 m</tspan></text>
+          <circle cx="680" cy="150" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="668" y="152" text-anchor="end" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Kala Patthar</text>
+          <circle cx="610" cy="262" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="610" y="288" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Dzongla</text>
+          <circle cx="540" cy="250" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="540" y="278" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Cho La</text>
+          <circle cx="455" cy="268" r="4" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <circle cx="430" cy="232" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="416" y="240" text-anchor="end" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Gokyo</text>
+          <circle cx="405" cy="198" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="393" y="198" text-anchor="end" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Gokyo Ri</text>
+          <circle cx="440" cy="340" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="428" y="345" text-anchor="end" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Machhermo</text>
+          <circle cx="468" cy="405" r="6" fill="#FFFFFF" stroke="#13202A" stroke-width="2.5"></circle>
+          <text x="456" y="410" text-anchor="end" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#13202A" paint-order="stroke" stroke="#EFE7D8" stroke-width="5" stroke-linejoin="round">Dole</text>
+          <text x="560" y="700" text-anchor="middle" font-family="Figtree, sans-serif" font-size="14" font-weight="600" fill="#3E4952" paint-order="stroke" stroke="#EFE7D8" stroke-width="5">Flights to and from Kathmandu</text>
+          <circle cx="{{ ringX }}" cy="{{ ringY }}" r="11" fill="none" stroke="#B4441A" stroke-width="3" opacity="{{ ringOpacity }}" class="pulse"></circle>
+          <circle cx="{{ ringX }}" cy="{{ ringY }}" r="10" fill="none" stroke="#B4441A" stroke-width="4" opacity="{{ ringOpacity }}"></circle>
+          <g transform="translate(955 655)" font-family="Figtree, sans-serif"><path d="M0 -26 L9 4 L0 -2 L-9 4 Z" fill="#13202A"></path><text x="0" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#13202A">N</text></g>
+        </svg>
+        <div style="position:absolute;inset:0">
+          <sc-for list="{{ pins }}" as="p" hint-placeholder-count="6">
+            <button type="button" tabIndex="-1" aria-hidden="true" onClick="{{ p.toggle }}" style="position:absolute;left:{{ p.x }}%;top:{{ p.y }}%;transform:{{ p.tf }};display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;border:2px solid #B4441A;background:{{ p.bg }};color:{{ p.fg }};font-size:12px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 6px 16px -8px rgba(19,32,42,.6)" style-hover="box-shadow:0 0 0 4px rgba(180,68,26,.25)">
+              <span style="display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:{{ p.iconBg }};color:{{ p.iconFg }};font-size:15px;line-height:1">{{ p.icon }}</span>
+              <span class="pin-label">{{ p.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <p style="margin:8px 0 0;font-size:13px;color:#4F5B64">Illustrative map, not to scale. Exact GPS routes from our Kathmandu office are coming soon.</p>
+
+    <figure style="margin:18px 0 0;background:#fff;border-radius:14px;padding:16px 18px">
+      <figcaption style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4F5B64"><span>Altitude by day</span><span style="color:#13202A;text-transform:none;letter-spacing:0">{{ focusCaption }}</span></figcaption>
+      <div style="position:relative;height:150px;margin-top:12px">
+        <svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+          <path d="{{ altArea }}" fill="#F6E7DC"></path>
+          <path d="M0 {{ y4000 }} H1000" stroke="#7D8891" stroke-width="1.5" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"></path>
+          <path d="{{ altLine }}" fill="none" stroke="#B4441A" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+          <path d="{{ focusLine }}" stroke="#13202A" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+        </svg>
+        <span style="position:absolute;right:0;top:{{ y4000pct }}%;transform:translateY(-120%);font-size:12px;font-weight:600;color:#4F5B64">4,000 m</span>
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="15">
+          <span aria-hidden="true" style="position:absolute;left:{{ d.x }}%;top:{{ d.y }}%;width:{{ d.s }}px;height:{{ d.s }}px;transform:translate(-50%,-50%);border-radius:50%;background:{{ d.c }};border:2px solid #fff"></span>
+        </sc-for>
+      </div>
+      <p style="margin:8px 0 0;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#4F5B64"><span>Day 1</span><span>Line: where you sleep · Dots: highest point that day</span><span>Day {{ total }}</span></p>
+    </figure>
+
+    <div class="only-narrow" style="margin-top:18px">
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+        <div style="margin-bottom:16px">
+          <h2 style="margin:0 0 8px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4F5B64">{{ g.title }}</h2>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ g.items }}" as="t">
+              <li><button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:2px solid {{ t.bd }};background:{{ t.bg }};color:#13202A;text-align:left;cursor:pointer" style-hover="border-color:#13202A">
+                <span aria-hidden="true" style="flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:6px;border:2px solid #B4441A;background:{{ t.boxBg }};color:#fff;font-size:15px;line-height:1">{{ t.mark }}</span>
+                <span style="flex:1;min-width:0"><strong style="display:block;font-size:15px">{{ t.label }}</strong><span style="display:block;font-size:14px;color:#4F5B64">{{ t.detail }}</span></span>
+                <span style="flex:none;font-size:13px;font-weight:700;color:#13202A">{{ t.effect }}</span>
+              </button></li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <aside class="lb-panel" data-open="{{ sheetOpen }}" aria-label="Your trip plan">
+    <div class="lb-sheet-bar" style="flex:none;align-items:center;justify-content:space-between;gap:12px;min-height:76px;padding:10px 16px;border-bottom:1px solid rgba(19,32,42,.12)">
+      <p style="margin:0;min-width:0"><strong style="display:block;font-size:18px">{{ total }} days</strong><span style="display:block;font-size:13px;color:#4F5B64">Highest point {{ highest }}</span></p>
+      <button type="button" aria-expanded="{{ sheetExpanded }}" onClick="{{ toggleSheet }}" style="flex:none;min-height:48px;padding:0 18px;border:0;border-radius:8px;background:#B4441A;color:#fff;font-weight:700;cursor:pointer">{{ sheetLabel }}</button>
+    </div>
+    <div class="lb-body">
+      <sc-if value="{{ isPlan }}" hint-placeholder-val="{{ true }}">
+        <h2 style="margin:0 0 14px;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1.05">Your plan</h2>
+        <dl style="margin:0 0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+          <div style="display:flex;flex-direction:column-reverse;padding:12px;border-radius:10px;background:#F6F2EA"><dt style="font-size:13px;color:#4F5B64">total days</dt><dd style="margin:0;font-family:'Instrument Serif',serif;font-size:34px;line-height:1">{{ total }}</dd></div>
+          <div style="display:flex;flex-direction:column-reverse;padding:12px;border-radius:10px;background:#F6F2EA"><dt style="font-size:13px;color:#4F5B64">highest point</dt><dd style="margin:0;font-family:'Instrument Serif',serif;font-size:34px;line-height:1">{{ highestShort }}</dd></div>
+          <div style="display:flex;flex-direction:column-reverse;padding:12px;border-radius:10px;background:#F6F2EA"><dt style="font-size:13px;color:#4F5B64">nights above 4,000 m</dt><dd style="margin:0;font-family:'Instrument Serif',serif;font-size:34px;line-height:1">{{ highNights }}</dd></div>
+        </dl>
+
+        <sc-for list="{{ warnings }}" as="w">
+          <p role="status" style="margin:0 0 10px;padding:12px 14px;border-radius:10px;font-size:14px;font-weight:600;background:{{ w.bg }};color:{{ w.fg }}">{{ w.text }}</p>
+        </sc-for>
+
+        <div class="only-wide" style="margin:6px 0 8px">
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+            <div style="margin-bottom:16px">
+              <h3 style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4F5B64">{{ g.title }}</h3>
+              <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px">
+                <sc-for list="{{ g.items }}" as="t">
+                  <li><button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:2px solid {{ t.bd }};background:{{ t.bg }};color:#13202A;text-align:left;cursor:pointer" style-hover="border-color:#13202A">
+                    <span aria-hidden="true" style="flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;border:2px solid #B4441A;background:{{ t.boxBg }};color:#fff;font-size:14px;line-height:1">{{ t.mark }}</span>
+                    <span style="flex:1;min-width:0"><strong style="display:block;font-size:15px">{{ t.label }}</strong><span style="display:block;font-size:13px;color:#4F5B64">{{ t.detail }}</span></span>
+                    <span style="flex:none;font-size:13px;font-weight:700;color:#13202A">{{ t.effect }}</span>
+                  </button></li>
+                </sc-for>
+              </ul>
+            </div>
+          </sc-for>
+        </div>
+
+        <h3 style="margin:8px 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4F5B64">Day by day</h3>
+        <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px">
+          <sc-for list="{{ days }}" as="d" hint-placeholder-count="15">
+            <li><button type="button" aria-pressed="{{ d.on }}" onClick="{{ d.focus }}" style="width:100%;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:10px;border:0;background:{{ d.bg }};color:#13202A;text-align:left;cursor:pointer" style-hover="background:#F1EBE0">
+              <span style="font-weight:700;color:#B4441A">Day {{ d.n }}</span>
+              <span style="min-width:0"><span style="display:block;font-weight:600">{{ d.title }}</span><span style="display:block;font-size:13px;color:#4F5B64">{{ d.meta }}</span></span>
+            </button></li>
+          </sc-for>
+        </ol>
+
+        <div style="position:sticky;bottom:-24px;margin:18px -22px -24px;padding:16px 22px 20px;background:#fff;border-top:1px solid rgba(19,32,42,.12)">
+          <button type="button" onClick="{{ openSend }}" style="width:100%;min-height:56px;border:0;border-radius:10px;background:#B4441A;color:#fff;font-size:17px;font-weight:700;cursor:pointer" style-hover="background:#973713">Send this plan</button>
+          <p style="margin:8px 0 0;font-size:13px;text-align:center;color:#3E4952">Price: quoted personally by our Kathmandu office.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSend }}">
+        <h2 id="lb-send-title" tabIndex="-1" style="margin:0 0 6px;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1.05;outline:none">Send your plan</h2>
+        <p style="margin:0 0 16px;font-size:15px;color:#3E4952">{{ summary }}</p>
+        <p id="lb-season-label" style="margin:0 0 8px;font-weight:700">When would you like to go?</p>
+        <div role="group" aria-labelledby="lb-season-label" style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ seasons }}" as="w" hint-placeholder-count="5">
+            <button type="button" aria-pressed="{{ w.pressed }}" onClick="{{ w.pick }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid {{ w.bd }};background:{{ w.bg }};color:{{ w.fg }};font-weight:600;font-size:14px;cursor:pointer">{{ w.label }}</button>
+          </sc-for>
+        </div>
+        <div role="group" aria-labelledby="lb-trav" style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span id="lb-trav" style="font-weight:700">Travelers</span>
+          <span style="display:flex;align-items:center;border:1.5px solid #7D8891;border-radius:8px;min-height:48px">
+            <button type="button" onClick="{{ decT }}" aria-label="Fewer travelers" style="width:48px;height:46px;border:0;background:transparent;font-size:22px;color:#13202A;cursor:pointer">−</button>
+            <output aria-live="polite" style="min-width:36px;text-align:center;font-size:18px;font-weight:700">{{ travelers }}</output>
+            <button type="button" onClick="{{ incT }}" aria-label="More travelers" style="width:48px;height:46px;border:0;background:transparent;font-size:22px;color:#13202A;cursor:pointer">+</button>
+          </span>
+        </div>
+        <label style="margin-top:18px;display:flex;flex-direction:column;gap:6px;font-weight:700">Your name
+          <input type="text" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" style="min-height:50px;padding:0 14px;border:1.5px solid #7D8891;border-radius:8px;font-size:17px;font-weight:400;color:#13202A">
+        </label>
+        <label style="margin-top:14px;display:flex;flex-direction:column;gap:6px;font-weight:700">Email
+          <input type="email" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" aria-invalid="{{ emailBad }}" aria-describedby="lb-err" style="min-height:50px;padding:0 14px;border:1.5px solid {{ emailBd }};border-radius:8px;font-size:17px;font-weight:400;color:#13202A">
+        </label>
+        <label style="margin-top:14px;display:flex;flex-direction:column;gap:6px;font-weight:700">Anything else we should know?
+          <textarea rows="3" value="{{ note }}" onChange="{{ setNote }}" style="padding:12px 14px;border:1.5px solid #7D8891;border-radius:8px;font-size:17px;font-weight:400;color:#13202A;resize:vertical"></textarea>
+        </label>
+        <p id="lb-err" role="alert" style="margin:10px 0 0;color:#A4321A;font-weight:700">{{ formErr }}</p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" onClick="{{ backToPlan }}" style="min-height:52px;padding:0 18px;border:1.5px solid #13202A;border-radius:8px;background:#fff;color:#13202A;font-weight:600;cursor:pointer" style-hover="background:#F1EBE0">Back to plan</button>
+          <button type="button" onClick="{{ send }}" style="flex:1;min-height:52px;padding:0 18px;border:0;border-radius:8px;background:#B4441A;color:#fff;font-weight:700;cursor:pointer" style-hover="background:#973713">Send to our Kathmandu office</button>
+        </div>
+        <p style="margin:10px 0 0;font-size:13px;color:#3E4952">Price: quoted personally by our Kathmandu office.</p>
+      </sc-if>
+
+      <sc-if value="{{ isSent }}">
+        <span aria-hidden="true" style="display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#E3EFE8;color:#245A40"><svg width="28" height="28" viewBox="0 0 18 18"><path d="M3.5 9.5 7.5 13.5 14.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        <h2 id="lb-sent-title" tabIndex="-1" role="status" style="margin:16px 0 10px;font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;line-height:1.05;outline:none">{{ sentTitle }}</h2>
+        <p style="margin:0 0 14px;color:#3E4952">Our Kathmandu office will email <strong style="color:#13202A">{{ email }}</strong> with your day-by-day itinerary and a personal quote.</p>
+        <p style="margin:0 0 20px;padding:12px 14px;border-radius:10px;background:#F6F2EA;font-size:14px">{{ summary }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a href="https://wa.me/9779851087925" style="display:inline-flex;align-items:center;min-height:50px;padding:0 18px;border-radius:8px;background:#13202A;color:#fff;font-weight:600;text-decoration:none" style-hover="background:#0B141B;color:#fff">Chat on WhatsApp</a>
+          <button type="button" onClick="{{ backToPlan }}" style="min-height:50px;padding:0 18px;border:1.5px solid #13202A;border-radius:8px;background:#fff;color:#13202A;font-weight:600;cursor:pointer">Edit my plan</button>
+        </div>
+      </sc-if>
+    </div>
+  </aside>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const NODES = {
+  lukla: [560, 660], phakding: [575, 600], namche: [520, 500], thame: [390, 500], tengboche: [610, 430],
+  pangboche: [660, 400], dingboche: [720, 360], chhukung: [820, 345], pheriche: [675, 345], lobuche: [690, 250],
+  gorakshep: [705, 185], ebc: [765, 160], kp: [680, 150], dzongla: [610, 262], chola: [540, 250],
+  dragnag: [455, 268], gokyo: [430, 232], gokyori: [405, 198], machhermo: [440, 340], dole: [468, 405]
+};
+const KTM = [130, 690];
+
+const rnd = (v) => Math.round(v * 10) / 10;
+function smooth(ids) {
+  const p = ids.map((k) => NODES[k]);
+  let d = 'M' + p[0][0] + ' ' + p[0][1];
+  for (let i = 0; i < p.length - 1; i++) {
+    const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+    const c1 = [rnd(p1[0] + (p2[0] - p0[0]) / 6), rnd(p1[1] + (p2[1] - p0[1]) / 6)];
+    const c2 = [rnd(p2[0] - (p3[0] - p1[0]) / 6), rnd(p2[1] - (p3[1] - p1[1]) / 6)];
+    d += ' C' + c1.join(' ') + ' ' + c2.join(' ') + ' ' + p2.join(' ');
+  }
+  return d;
+}
+const PATHS = {
+  up: smooth(['lukla', 'phakding', 'namche', 'tengboche', 'pangboche', 'dingboche', 'lobuche', 'gorakshep', 'ebc']),
+  kp: smooth(['gorakshep', 'kp']),
+  ret: smooth(['lobuche', 'pheriche', 'pangboche']),
+  thame: smooth(['namche', 'thame']),
+  chhukung: smooth(['dingboche', 'chhukung']),
+  gokyo: smooth(['lobuche', 'dzongla', 'chola', 'dragnag', 'gokyo', 'gokyori']),
+  gokyoDown: smooth(['gokyo', 'machhermo', 'dole', 'namche'])
+};
+
+const TOGGLES = [
+  { id: 'kp', sum: 'Kala Patthar', group: 'Side trips', label: 'Kala Patthar sunrise', detail: 'The classic Everest viewpoint, 5,545 m', node: 'kp', pin: 'Kala Patthar', place: 'above' },
+  { id: 'gokyo', sum: 'Gokyo Lakes via the Cho La', group: 'Side trips', label: 'Gokyo Lakes via the Cho La', detail: 'Turquoise lakes, Gokyo Ri and a 5,420 m pass', node: 'chola', pin: 'Gokyo & Cho La', place: 'above' },
+  { id: 'chhukung', sum: 'Chhukung Ri', group: 'Side trips', label: 'Chhukung Ri', detail: 'A quiet valley under Island Peak, 5,550 m', node: 'chhukung', pin: 'Chhukung Ri', place: 'below' },
+  { id: 'thame', sum: 'Thame', group: 'Side trips', label: 'Thame village', detail: 'Old Sherpa village and monastery, 3,800 m', node: 'thame', pin: 'Thame', place: 'above' },
+  { id: 'restNamche', sum: 'a rest day in Namche', group: 'Rest days', label: 'Rest day in Namche', detail: 'Acclimatize with a hike to Khumjung', node: 'namche', pin: 'Rest day', place: 'above' },
+  { id: 'restDingboche', sum: 'a rest day in Dingboche', group: 'Rest days', label: 'Rest day in Dingboche', detail: 'Acclimatize with a hike up Nangkartshang', node: 'dingboche', pin: 'Rest day', place: 'above' },
+  { id: 'heli', sum: 'a helicopter flight back', group: 'Extras', label: 'Fly back by helicopter', detail: 'Skip the walk down, weather permitting', node: null },
+  { id: 'spare', sum: 'a spare day for flights', group: 'Extras', label: 'Spare day for Lukla flights', detail: 'Mountain flights are often delayed by weather', node: null },
+  { id: 'heritage', sum: 'a Kathmandu heritage day', group: 'Extras', label: 'Kathmandu heritage day', detail: 'Durbar Square, Boudhanath and Pashupatinath', node: null }
+];
+const GROUPS = ['Side trips', 'Rest days', 'Extras'];
+const SEASONS = [['spring', 'Spring · Mar–May'], ['autumn', 'Autumn · Sep–Nov'], ['winter', 'Winter · Dec–Feb'], ['monsoon', 'Monsoon · Jun–Aug'], ['flex', 'I’m flexible']];
+
+function buildDays(o) {
+  const d = [];
+  const add = (title, sleep, alt, high, node) => d.push({ title, sleep, alt, high: Math.max(high || alt, alt), node });
+  add('Arrive in Kathmandu, trip briefing', 'Kathmandu', 1400, 1400, null);
+  if (o.heritage) add('Kathmandu heritage day', 'Kathmandu', 1400, 1400, null);
+  add('Fly to Lukla, walk to Phakding', 'Phakding', 2610, 2860, 'phakding');
+  add('Up to Namche Bazaar', 'Namche Bazaar', 3440, 3440, 'namche');
+  if (o.restNamche) add('Rest day: hike to Khumjung and the Everest View Hotel', 'Namche Bazaar', 3440, 3880, 'namche');
+  if (o.thame) { add('West to Thame village and monastery', 'Thame', 3800, 3800, 'thame'); add('Back to Namche Bazaar', 'Namche Bazaar', 3440, 3800, 'namche'); }
+  add('To Tengboche monastery', 'Tengboche', 3860, 3860, 'tengboche');
+  add('Past Pangboche to Dingboche', 'Dingboche', 4410, 4410, 'dingboche');
+  if (o.restDingboche) add('Rest day: hike up Nangkartshang', 'Dingboche', 4410, 5083, 'dingboche');
+  if (o.chhukung) { add('Up the Imja valley to Chhukung', 'Chhukung', 4730, 4730, 'chhukung'); add('Climb Chhukung Ri, back to Dingboche', 'Dingboche', 4410, 5550, 'chhukung'); }
+  add('To Lobuche', 'Lobuche', 4940, 4940, 'lobuche');
+  add('Gorak Shep and Everest Base Camp', 'Gorak Shep', 5164, 5364, 'ebc');
+  if (o.gokyo) {
+    add(o.kp ? 'Kala Patthar at sunrise, then to Dzongla' : 'Across to Dzongla', 'Dzongla', 4830, o.kp ? 5545 : 5164, o.kp ? 'kp' : 'dzongla');
+    add('Over the Cho La pass to Dragnag', 'Dragnag', 4700, 5420, 'chola');
+    add('Along the glacier to the Gokyo lakes', 'Gokyo', 4790, 4790, 'gokyo');
+    if (o.heli) add('Gokyo Ri at sunrise, helicopter to Kathmandu', 'Kathmandu', 1400, 5357, 'gokyori');
+    else {
+      add('Gokyo Ri at sunrise, down to Machhermo', 'Machhermo', 4470, 5357, 'gokyori');
+      add('Down the valley to Namche Bazaar', 'Namche Bazaar', 3440, 4470, 'dole');
+      add('Back to Lukla', 'Lukla', 2860, 3440, 'lukla');
+      add('Fly to Kathmandu', 'Kathmandu', 1400, 2860, null);
+    }
+  } else if (o.heli) {
+    add(o.kp ? 'Kala Patthar at sunrise, helicopter to Kathmandu' : 'Helicopter from Gorak Shep to Kathmandu', 'Kathmandu', 1400, o.kp ? 5545 : 5164, o.kp ? 'kp' : 'gorakshep');
+  } else {
+    add(o.kp ? 'Kala Patthar at sunrise, down to Pheriche' : 'Down to Pheriche', 'Pheriche', 4240, o.kp ? 5545 : 5164, o.kp ? 'kp' : 'pheriche');
+    add('Down to Namche Bazaar', 'Namche Bazaar', 3440, 4240, 'namche');
+    add('Back to Lukla', 'Lukla', 2860, 3440, 'lukla');
+    add('Fly to Kathmandu', 'Kathmandu', 1400, 2860, null);
+  }
+  if (o.spare) add('Spare day in Kathmandu', 'Kathmandu', 1400, 1400, null);
+  add('Fly home', '', 1400, 1400, null);
+  return d;
+}
+
+const fmt = (n) => n.toLocaleString('en-US') + ' m';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const yAlt = (a) => 140 - (Math.min(Math.max(a, 1000), 6000) - 1000) / 5000 * 130;
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      opts: { kp: true, gokyo: false, chhukung: false, thame: false, restNamche: true, restDingboche: true, heli: false, spare: true, heritage: false },
+      focus: null, view: 'plan', sheet: false,
+      season: 'autumn', travelers: 2, name: '', email: '', note: '', formErr: '', emailBad: false
+    };
+    this.mapScrollRef = (el) => { this.mapScrollEl = el; };
+  }
+
+  componentDidMount() {
+    const s = this.mapScrollEl;
+    if (s && s.scrollWidth > s.clientWidth) s.scrollLeft = Math.round((s.scrollWidth - s.clientWidth) * 0.62);
+  }
+
+  toggle(id) {
+    this.setState((st) => ({ opts: { ...st.opts, [id]: !st.opts[id] }, focus: null }));
+  }
+
+  focusEl(id) {
+    setTimeout(() => { const h = document.getElementById(id); if (h) h.focus({ preventScroll: false }); }, 0);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const o = s.opts;
+    const days = buildDays(o);
+    const total = days.length;
+    const highest = Math.max.apply(null, days.map((d) => d.high));
+    const highNights = days.filter((d) => d.alt >= 4000).length;
+    const focus = s.focus !== null && s.focus < total ? s.focus : null;
+    const fd = focus !== null ? days[focus] : null;
+
+    const effect = (id) => {
+      const diff = buildDays({ ...o, [id]: !o[id] }).length - total;
+      const sign = o[id] ? -diff : diff;
+      if (sign === 0) return 'same days';
+      return (sign > 0 ? '+' : '−') + plural(Math.abs(sign), 'day');
+    };
+    const groups = GROUPS.map((title) => ({
+      title,
+      items: TOGGLES.filter((t) => t.group === title).map((t) => {
+        const on = !!o[t.id];
+        return { label: t.label, detail: t.detail, effect: effect(t.id), pressed: on, mark: on ? '✓' : '', boxBg: on ? '#B4441A' : '#fff', bd: on ? '#B4441A' : '#D9D0C1', bg: on ? '#FBF3EC' : '#fff', toggle: () => this.toggle(t.id) };
+      })
+    }));
+    const pins = TOGGLES.filter((t) => t.node).map((t) => {
+      const on = !!o[t.id];
+      const n = NODES[t.node];
+      return { label: t.pin, x: rnd(n[0] / 10), y: rnd(n[1] / 7.2), tf: t.place === 'below' ? 'translate(-50%,40%)' : 'translate(-50%,-140%)', bg: on ? '#B4441A' : '#fff', fg: on ? '#fff' : '#13202A', iconBg: on ? '#fff' : '#B4441A', iconFg: on ? '#B4441A' : '#fff', icon: on ? '✓' : '+', toggle: () => this.toggle(t.id) };
+    });
+
+    const style = (on, main) => on ? { c: '#B4441A', w: main ? 5 : 4, dash: 'none' } : { c: '#6B7780', w: 3, dash: '2 9' };
+    const stdReturn = !o.gokyo && !o.heli;
+    const pth = {
+      up: { d: PATHS.up },
+      kp: { d: PATHS.kp, ...style(o.kp) },
+      ret: { d: PATHS.ret, ...style(stdReturn) },
+      thame: { d: PATHS.thame, ...style(o.thame) },
+      chhukung: { d: PATHS.chhukung, ...style(o.chhukung) },
+      gokyo: { d: PATHS.gokyo, ...style(o.gokyo) },
+      gokyoDown: { d: PATHS.gokyoDown, ...style(o.gokyo && !o.heli) }
+    };
+    const heliFrom = NODES[o.gokyo ? 'gokyori' : (o.kp ? 'kp' : 'gorakshep')];
+    const heliPath = 'M' + heliFrom[0] + ' ' + heliFrom[1] + ' Q ' + Math.round((heliFrom[0] + KTM[0]) / 2 - 60) + ' ' + Math.round((heliFrom[1] + KTM[1]) / 2 - 40) + ' ' + KTM[0] + ' ' + KTM[1];
+
+    const n1 = Math.max(1, total - 1);
+    const pts = days.map((d, i) => [rnd(i / n1 * 1000), rnd(yAlt(d.alt))]);
+    const altLine = 'M' + pts.map((p) => p.join(' ')).join(' L');
+    const altArea = altLine + ' L1000 150 L0 150 Z';
+    const dots = days.map((d, i) => ({ x: rnd(i / n1 * 100), y: rnd(yAlt(d.high) / 1.5), c: i === focus ? '#B4441A' : '#13202A', s: i === focus ? 16 : 10 }));
+    const focusLine = focus !== null ? 'M' + pts[focus][0] + ' 0 V150' : 'M0 0';
+
+    const warnings = [];
+    if (!o.restNamche || !o.restDingboche) warnings.push({ bg: '#FBEBD8', fg: '#8A3A12', text: 'Acclimatization days help your body adjust to the altitude. We strongly recommend keeping the rest days in Namche and Dingboche.' });
+    if (o.gokyo) warnings.push({ bg: '#EAE3D6', fg: '#13202A', text: 'The Cho La is a glacier pass. Our guides check conditions on the day and can switch to the Pheriche route if needed.' });
+    if (o.heli) warnings.push({ bg: '#EAE3D6', fg: '#13202A', text: 'Helicopter flights depend on the weather. Our office confirms availability with your quote.' });
+
+    const dayList = days.map((d, i) => ({
+      n: i + 1, title: d.title, on: i === focus, bg: i === focus ? '#F8E9DF' : 'transparent',
+      meta: d.sleep ? 'Sleep: ' + d.sleep + ', ' + fmt(d.alt) + (d.high > d.alt + 50 ? ' · up to ' + fmt(d.high) : '') : 'Transfer to the airport',
+      focus: () => this.setState({ focus: i === focus ? null : i })
+    }));
+
+    const picked = TOGGLES.filter((t) => o[t.id]).map((t) => t.sum);
+    const seasonLabel = (SEASONS.find((x) => x[0] === s.season) || SEASONS[4])[1];
+    const summary = 'Everest region, ' + plural(total, 'day') + ', highest point ' + fmt(highest) + (picked.length ? ', with ' + picked.join(', ') : '') + '. ' + seasonLabel + ', ' + plural(s.travelers, 'traveler') + '.';
+    const first = s.name.trim().split(/\s+/)[0];
+
+    return {
+      mapScrollRef: this.mapScrollRef,
+      pth, pins, groups, heliPath, heliOpacity: o.heli ? 1 : 0,
+      ringX: fd && fd.node ? NODES[fd.node][0] : -50, ringY: fd && fd.node ? NODES[fd.node][1] : -50, ringOpacity: fd && fd.node ? 1 : 0,
+      total, highest: fmt(highest), highestShort: highest.toLocaleString('en-US'), highNights,
+      warnings, days: dayList,
+      altLine, altArea, dots, focusLine, y4000: rnd(yAlt(4000)), y4000pct: rnd(yAlt(4000) / 1.5),
+      focusCaption: fd ? 'Day ' + (focus + 1) + ' · ' + (fd.sleep || 'Departure') + ', ' + fmt(fd.alt) : 'Tap a day to see it here',
+      sheetOpen: s.sheet ? 'true' : 'false', sheetExpanded: s.sheet, sheetLabel: s.sheet ? 'Hide plan' : 'View plan',
+      toggleSheet: () => this.setState({ sheet: !this.state.sheet }),
+      isPlan: s.view === 'plan', isSend: s.view === 'send', isSent: s.view === 'sent',
+      openSend: () => { this.setState({ view: 'send', sheet: true, formErr: '' }); this.focusEl('lb-send-title'); },
+      backToPlan: () => this.setState({ view: 'plan' }),
+      seasons: SEASONS.map(([id, label]) => { const on = s.season === id; return { label, pressed: on, bg: on ? '#13202A' : '#fff', fg: on ? '#fff' : '#13202A', bd: on ? '#13202A' : '#7D8891', pick: () => this.setState({ season: id }) }; }),
+      travelers: s.travelers,
+      decT: () => this.setState((st) => ({ travelers: Math.max(1, st.travelers - 1) })),
+      incT: () => this.setState((st) => ({ travelers: Math.min(16, st.travelers + 1) })),
+      name: s.name, email: s.email, note: s.note,
+      setName: (e) => this.setState({ name: e.target.value }),
+      setEmail: (e) => this.setState({ email: e.target.value, emailBad: false, formErr: '' }),
+      setNote: (e) => this.setState({ note: e.target.value }),
+      emailBad: s.emailBad, emailBd: s.emailBad ? '#A4321A' : '#7D8891', formErr: s.formErr,
+      summary,
+      send: () => {
+        if (!/^\S+@\S+\.\S+$/.test(this.state.email.trim())) { this.setState({ emailBad: true, formErr: 'Please add a valid email so we can send your itinerary and quote.' }); return; }
+        this.setState({ view: 'sent', formErr: '', emailBad: false });
+        this.focusEl('lb-sent-title');
+      },
+      sentTitle: first ? 'Thank you, ' + first + '!' : 'Thank you!'
+    };
+  }
+}
+</script>
+</body>
+</html>
